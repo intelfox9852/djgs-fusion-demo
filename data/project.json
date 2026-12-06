@@ -5,19 +5,19 @@
   "assets": {
     "wj": {
       "bytes": 42766656,
-      "features": 6236,
-      "triangles": 1075160,
+      "features": 8431,
+      "triangles": 1548110,
       "vertices": 1047549,
       "bounds": [
         [
-          -528.164794921875,
+          -533.1650390625,
           -66.5,
           -3.0805299282073975
         ],
         [
           139.27207946777344,
           22.98349952697754,
-          3108.15185546875
+          3109.03271484375
         ]
       ],
       "origin": {
@@ -27,12 +27,14 @@
         "units": "m"
       },
       "name": "武进特大桥",
-      "sourceSHA256": "02b1915ef3eba59892a19c53ec7b8a5a647217a23a1f8da4e7e10a12579a7799"
+      "sourceSHA256": "02b1915ef3eba59892a19c53ec7b8a5a647217a23a1f8da4e7e10a12579a7799",
+      "fullDetail": true,
+      "gzipBytes": 21375090
     },
     "jhy": {
       "bytes": 60051680,
-      "features": 9668,
-      "triangles": 1472802,
+      "features": 13001,
+      "triangles": 2124758,
       "vertices": 1483413,
       "bounds": [
         [
@@ -53,7 +55,9 @@
         "units": "m"
       },
       "name": "京杭运河主线高架桥",
-      "sourceSHA256": "9cd73e7212db563d2a2f6d964a666de48ebfd9b1f7fecd9c9baead0ace9e0e73"
+      "sourceSHA256": "9cd73e7212db563d2a2f6d964a666de48ebfd9b1f7fecd9c9baead0ace9e0e73",
+      "fullDetail": true,
+      "gzipBytes": 27008967
     },
     "launch": {
       "bytes": 501768,
@@ -160,11 +164,12 @@
   "yardLocationStatus": "演示定位，待现场控制点校准",
   "launchGeometryStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型",
   "statistics": {
-    "codedComponents": 15996,
+    "codedComponents": 21524,
     "yardInstances": 24,
     "installedSpans": 2,
     "installedBeams": 20
   },
-  "edition": "GitHub Pages static v1.0.0",
-  "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步"
+  "edition": "Three.js WebGPU v1.1.0",
+  "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步",
+  "renderer": "Three.js r187; WebGPU with WebGL2 fallback"
 }

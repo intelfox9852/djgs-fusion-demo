@@ -1,121 +1,74 @@
-const C=window.Cesium;
-export class SceneManager{
- constructor(project,records,{onPick,onDevice,onLoading,onStatus}){Object.assign(this,{project,records,onPick,onDevice,onLoading,onStatus});this.byCode=new Map(records.map(r=>[r.code,r]));this.models={};this.promises={};this.yardModels=[];this.devices=[];this.module='portal';this.view='actual';this.selected=null;this.loadingCount=0;this.yardAnchor=[119.74796,32.21204];this.frames={};this.launchDistance=0;this.underground=false;this.stageState={};}
+import * as T from 'three/webgpu';
+import {OrbitControls} from './vendor/three/OrbitControls.js';
+import {GLTFLoader} from './vendor/three/loaders/GLTFLoader.js';
+import {createWaterMaterial,createWaterReflection} from './three-water.mjs';
+
+const YARD='#b5c9d2',vector=p=>new T.Vector3(...p);
+const concat=arrays=>{const out=new Uint32Array(arrays.reduce((s,a)=>s+a.length,0));let n=0;for(const a of arrays){out.set(a,n);n+=a.length;}return out;};
+const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
+
+export class SceneManager {
+ constructor(project,records,callbacks){Object.assign(this,{project,records,...callbacks});this.byCode=new Map(records.map(r=>[r.code,r]));this.models={};this.promises={};this.yardModels=[];this.devices=[];this.module='portal';this.view='actual';this.loadingCount=0;this.launchDistance=0;this.underground=false;this.stageState={};this.display='outline';this.water=[];this.labels=[];this.pickables=[];this.loader=new GLTFLoader();this.raycaster=new T.Raycaster();this.pointer=new T.Vector2();this.frames={wj:null,jhy:null,yard:null,launch:null};this.earthMode=false;}
  async init(){
-  C.Ion.defaultAccessToken='';this.viewer=new C.Viewer('globe',{baseLayer:false,baseLayerPicker:false,animation:false,timeline:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,selectionIndicator:false,infoBox:false,fullscreenButton:false,requestRenderMode:true,maximumRenderTimeChange:Infinity,terrainProvider:new C.EllipsoidTerrainProvider(),contextOptions:{webgl:{preserveDrawingBuffer:true}}});
-  const s=this.viewer.scene;s.backgroundColor=C.Color.fromCssColorString('#051020');s.globe.baseColor=C.Color.fromCssColorString('#0c233c');s.globe.enableLighting=false;s.globe.depthTestAgainstTerrain=false;s.postProcessStages.fxaa.enabled=true;s.screenSpaceCameraController.minimumZoomDistance=8;s.screenSpaceCameraController.maximumZoomDistance=24000000;this.viewer.cesiumWidget.creditContainer.style.opacity='.7';
-  const provider=await C.TileMapServiceImageryProvider.fromUrl(C.buildModuleUrl('Assets/Textures/NaturalEarthII'));const layer=this.viewer.imageryLayers.addImageryProvider(provider);layer.brightness=.4;layer.contrast=1.3;layer.saturation=.25;
-  this.viewer.scene.renderError.addEventListener((_,e)=>{console.error(e);this.onStatus('三维场景渲染异常：'+e.message)});
-  for(const bid of ['wj','jhy']){const o=this.project.assets[bid].origin;const [lon,lat]=this.inverseGK(o.east,o.north);this.frames[bid]=C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(lon,lat,0));}
-  this.frames.yard=C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(...this.yardAnchor,6));
-  const origin=C.Matrix4.multiplyByPoint(this.frames.jhy,new C.Cartesian3(-100,-1100,0),new C.Cartesian3());this.frames.launch=C.Transforms.eastNorthUpToFixedFrame(origin);
-  this.handler=new C.ScreenSpaceEventHandler(this.viewer.scene.canvas);this.handler.setInputAction(e=>this.pick(e.position),C.ScreenSpaceEventType.LEFT_CLICK);
-  await this.loadBridge('wj');this.focus('portal',false);this.viewer.scene.requestRender();this.ready=true;return this;
+  this.scene=new T.Scene();this.scene.background=new T.Color('#172736');this.camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.08,50000);this.renderer=new T.WebGPURenderer({antialias:true,reversedDepthBuffer:true,forceWebGL:new URLSearchParams(location.search).get('webgl')==='1'});await this.renderer.init();this.backend=this.renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2';this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.setSize(innerWidth,innerHeight);this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.05;document.getElementById('globe').append(this.renderer.domElement);this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.enableDamping=true;this.controls.minDistance=2;this.controls.maxDistance=20000;this.controls.maxPolarAngle=Math.PI*.98;this.controls.addEventListener('change',()=>this.requestRender());
+  this.scene.add(new T.AmbientLight(0xffffff,.55));this.scene.add(new T.HemisphereLight(0xe6f3ff,0x69797f,2.1));const sun=new T.DirectionalLight(0xfff7e8,2.2);sun.position.set(300,600,250);this.scene.add(sun);const fill=new T.DirectionalLight(0xc6e5ff,.9);fill.position.set(-300,150,-300);this.scene.add(fill);
+  this.labelLayer=document.createElement('div');this.labelLayer.className='model-label-layer';document.getElementById('globe').append(this.labelLayer);
+  let down=null;this.renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);this.renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)this.pickAt(e.clientX,e.clientY);down=null;});this.renderer.domElement.addEventListener('dblclick',()=>{if(this.selected)this.selectCode(this.selected.record.code,true);});
+  addEventListener('resize',()=>{this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight);this.requestRender();});
+  this.renderer.setAnimationLoop(ms=>{this.controls.update();if(ms-(this.lastFrame||0)<30)return;this.lastFrame=ms;for(const w of this.water)if(visible(w.mesh))w.effect.update(ms/1000);this.updateLabels();this.renderer.render(this.scene,this.camera);this.renderedFrames=(this.renderedFrames||0)+1;});
+  await this.loadBridge('wj');this.focus('portal',false);this.ready=true;document.getElementById('rendererTag').textContent='Three.js · '+this.backend;return this;
  }
- inverseGK(E,N){
-  // CGCS2000 3-degree CM120 geographic approximation. Local control-point
-  // transformation is not supplied, so every scene labels this demo location.
-  const a=6378137,e2=.0066943800229,k0=1,x=E-500000,y=N,M=y/k0,mu=M/(a*(1-e2/4-3*e2**2/64-5*e2**3/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
-  const phi=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu),ep=e2/(1-e2),nn=a/Math.sqrt(1-e2*Math.sin(phi)**2),r=a*(1-e2)/(1-e2*Math.sin(phi)**2)**1.5,T=Math.tan(phi)**2,cc=ep*Math.cos(phi)**2,D=x/nn;
-  const lat=phi-nn*Math.tan(phi)/r*(D**2/2-(5+3*T+10*cc-4*cc**2-9*ep)*D**4/24+(61+90*T+298*cc+45*T**2-252*ep-3*cc**2)*D**6/720),lon=(D-(1+2*T+cc)*D**3/6+(5-2*cc+28*T-3*cc**2+8*ep+24*T**2)*D**5/120)/Math.cos(phi);
-  return[120+lon*180/Math.PI,lat*180/Math.PI];
- }
- async busy(label,fn){this.loadingCount++;this.onLoading(label);try{return await fn();}finally{this.loadingCount--;if(!this.loadingCount)this.onLoading(null);}}
- async model(url,frame,id){
-  let runtimeUrl=url,release=null;
-  if(url.endsWith('-components.glb')){
-   if(!window.DecompressionStream)throw new Error('请使用支持DecompressionStream的新版Chrome或Edge打开演示');
-   const response=await fetch(url+'.gz');if(!response.ok)throw new Error('模型资源加载失败：'+response.status);
-   const blob=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).blob();runtimeUrl=URL.createObjectURL(new Blob([blob],{type:'model/gltf-binary'}));release=runtimeUrl;
-  }
-  const m=await C.Model.fromGltfAsync({url:runtimeUrl,modelMatrix:C.Matrix4.clone(frame),upAxis:C.Axis.Y,forwardAxis:C.Axis.X,shadows:C.ShadowMode.DISABLED,id,allowPicking:true,enableVerticalExaggeration:false});m.show=true;this.viewer.scene.primitives.add(m);this.viewer.scene.requestRender();if(!m.ready)await new Promise((resolve,reject)=>{m.readyEvent.addEventListener(resolve);m.errorEvent.addEventListener(reject)});if(release)URL.revokeObjectURL(release);return m;
- }
+ requestRender(){this.scene?.updateMatrixWorld(true);}
+ async busy(label,fn){this.loadingCount++;this.onLoading(label);try{return await fn();}finally{if(!--this.loadingCount)this.onLoading(null);}}
+ async readGLB(url){const response=await fetch(url);if(!response.ok)throw Error('模型加载失败：'+response.status+' '+url);const data=url.endsWith('.gz')?await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():await response.arrayBuffer();return this.loader.parseAsync(data,new URL('.',location.href).href);}
  async loadBridge(bid){
   if(this.models[bid])return this.models[bid];if(this.promises[bid])return this.promises[bid];
-  this.promises[bid]=this.busy('正在载入'+this.project.assets[bid].name,async()=>{
-   const [m,t]=await Promise.all([this.model('models/'+bid+'-components.glb',this.frames[bid],{asset:bid}),this.model('models/'+bid+'-terrain.glb',this.frames[bid],{asset:bid+'-terrain'})]);this.models[bid]=m;this.models[bid+'-terrain']=t;this.applyProgress();this.syncVisibility();return m;
-  });return this.promises[bid];
+  return this.promises[bid]=this.busy('正在载入完整细节：'+this.project.assets[bid].name,async()=>{
+   const [glb,terrain]=await Promise.all([this.readGLB('models/'+bid+'-full.glb.gz'),this.readGLB('models/'+bid+'-terrain.glb')]);const root=glb.scene;root.name=bid+' full-detail engineering model';let mesh,wire;root.traverse(o=>{if(o.isMesh)mesh=o;if(o.isLineSegments)wire=o;});if(!mesh||!wire)throw Error('完整模型缺少实体或原面边界');
+   const geometry=mesh.geometry,attribute=geometry.getAttribute('_feature_id_0');if(!attribute)throw Error('模型缺少构件编码属性');const rows=this.records.filter(r=>r.asset===bid);const m={root,mesh,wire,geometry,fullIndex:geometry.index.array.slice(),edgeIndex:wire.geometry.index.array.slice(),baseColors:geometry.attributes.color.array.slice(),rows,ready:true};mesh.userData.asset=bid;this.pickables.push(mesh);mesh.material.vertexColors=true;mesh.material.side=T.DoubleSide;mesh.material.roughness=.88;mesh.material.metalness=0;wire.material=new T.LineBasicMaterial({color:'#294653',transparent:true,opacity:.34,depthWrite:false});wire.renderOrder=1;wire.raycast=()=>{};
+   const ghostGeometry=geometry.clone();ghostGeometry.setAttribute('color',geometry.attributes.color);m.ghost=new T.Mesh(ghostGeometry,new T.MeshStandardMaterial({color:0xa7c4dd,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide,roughness:.9}));m.ghost.userData.asset=bid;root.add(m.ghost);this.pickables.push(m.ghost);this.models[bid]=m;this.models[bid+'-terrain']={root:terrain.scene,ready:true};
+   m.features={featuresLength:rows.length,getFeature:id=>{const r=rows[id];return r?{getProperty:key=>key==='done'?this.componentDone(r):r[key],setProperty:(key,value)=>r[key]=value,record:r}:null;}};
+   this.scene.add(root,terrain.scene);this.setupWater(terrain);this.applyProgress();this.syncVisibility();return m;
+  });
  }
- local(frame,p){return C.Matrix4.multiplyByPoint(frame,new C.Cartesian3(p[0],-p[2],p[1]),new C.Cartesian3());}
- label(position,text,color='#71dfe8',code=null){return this.viewer.entities.add({position,label:{text,font:'15px Microsoft YaHei',fillColor:C.Color.fromCssColorString(color),outlineColor:C.Color.fromCssColorString('#041020'),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new C.Cartesian2(0,-20),distanceDisplayCondition:new C.DistanceDisplayCondition(0,6000),disableDepthTestDistance:Number.POSITIVE_INFINITY},properties:{code}});}
- box(frame,center,size,color,name){const e=this.viewer.entities.add({name,position:this.local(frame,center),orientation:C.Transforms.headingPitchRollQuaternion(this.local(frame,center),new C.HeadingPitchRoll(0,0,0)),box:{dimensions:new C.Cartesian3(...size),material:C.Color.fromCssColorString(color),outline:true,outlineColor:C.Color.fromCssColorString('#2b5770')}});return e;}
+ setupWater(glb){glb.scene.traverse(mesh=>{if(!mesh.isMesh)return;const name=mesh.material?.name||'';if(name.includes('参考水面')){mesh.geometry.computeBoundingBox();const level=mesh.geometry.boundingBox.max.y;const reflection=createWaterReflection({scene:this.scene,camera:this.camera,waterLevel:level,skyRadius:18000,resolutionScale:.35});const effect=createWaterMaterial({camera:this.camera,waterLevel:level,reflection:reflection.node,opacity:.94});mesh.material=effect.material;mesh.renderOrder=2;this.water.push({mesh,effect,reflection,level});}else if(name.includes('测绘地形图')){mesh.material.roughness=1;mesh.material.metalness=0;mesh.material.color.set('#b6c5a5');}});}
+ local(frame,p){return vector(p);}
+ box(group,center,size,color,name){const mesh=new T.Mesh(new T.BoxGeometry(...size),new T.MeshStandardMaterial({color,roughness:.88}));mesh.position.copy(vector(center));mesh.name=name;group.add(mesh);return mesh;}
+ label(group,position,text,color='#88e9ed',code=null){const el=document.createElement('button');el.className='model-label';el.textContent=text;el.style.color=color;if(code)el.onclick=()=>this.onPick(code);else el.style.pointerEvents='none';this.labelLayer.append(el);const item={group,position:vector(position),el};this.labels.push(item);return item;}
+ updateLabels(){const p=new T.Vector3();for(const l of this.labels){const show=visible(l.group)&&!this.earthMode;p.copy(l.position).project(this.camera);l.el.hidden=!show||p.z>1||p.z<-1;if(!l.el.hidden){l.el.style.left=(p.x*.5+.5)*innerWidth+'px';l.el.style.top=(-p.y*.5+.5)*innerHeight+'px';}}}
  async loadYard(){
-  if(this.yardReady)return;if(this.yardPromise)return this.yardPromise;
-  this.yardPromise=this.busy('正在布置1#智慧梁场',async()=>{
-   const f=this.frames.yard;this.yardEntities=[];
-   this.yardEntities.push(this.box(f,[0,-.5,0],[215,280,1],'#243e50','梁场演示地坪'));
-   for(let i=0;i<4;i++)this.yardEntities.push(this.box(f,[-58+i*38,.12,0],[.8,245,.18],'#36596d','生产运输通道'));
-   for(let i=0;i<6;i++)this.yardEntities.push(this.box(f,[0,.15,-17.5+i*7],[166,.9,.3],'#5d6c75','演示存梁台座'));
-   for(let z of [-58,58]){
-    this.yardEntities.push(this.box(f,[0,17,z],[183,4,4],'#2c769e','梁场门式起重机横梁'));
-    for(let x of [-86,86])this.yardEntities.push(this.box(f,[x,8,z],[3,3,18],'#32779d','门机支腿'));
-   }
-   this.yardEntities.push(this.box(f,[0,5,-101],[175,35,10],'#274b60','生产车间演示体块'));
-   this.yardEntities.push(this.box(f,[75,3,102],[30,22,6],'#336677','梁场管理区'));
-   this.yardTitle=this.label(this.local(f,[0,25,-110]),'1# 智慧梁场 / 存梁待架区');this.yardEntities.push(this.yardTitle);
-   const codes=this.project.yardCodes,active=codes.filter(code=>!this.stageState[code]||this.stageState[code].stage<7);
-   await Promise.all(active.map(async code=>{const r=this.byCode.get(code);const p=r.yardPosition,mat=C.Matrix4.multiplyByTranslation(f,new C.Cartesian3(p[0],-p[2],p[1]),new C.Matrix4());const model=await this.model('models/yard-beam-'+r.yardModel+'.glb',mat,{code,asset:'yard'});model.code=code;model.lightColor=new C.Cartesian3(2,2,2);model.colorBlendMode=C.ColorBlendMode.MIX;model.colorBlendAmount=.4;model.color=C.Color.fromCssColorString('#b5c9d2');this.yardModels.push(model);if(r.alias==='Y-0231'){const label=this.label(this.local(f,[p[0],5,p[2]]),r.alias+' / 存梁待架','#80f3df',code);this.yardEntities.push(label);}}));
-   this.yardReady=true;this.syncVisibility();this.viewer.scene.requestRender();
-  });return this.yardPromise;
+  if(this.yardReady)return;if(this.yardPromise)return this.yardPromise;return this.yardPromise=this.busy('正在布置1#智慧梁场',async()=>{
+   const group=this.yardGroup=new T.Group();this.scene.add(group);this.box(group,[0,-.5,0],[215,1,280],'#526571','梁场演示地坪');for(let i=0;i<4;i++)this.box(group,[-58+i*38,.12,0],[.8,.18,245],'#8ea4af','生产运输通道');for(let i=0;i<6;i++)this.box(group,[0,.35,-17.5+i*7],[166,.6,.9],'#9faeb5','演示存梁台座');for(const z of [-58,58]){this.box(group,[0,17,z],[183,4,4],'#4382a5','梁场门机横梁');for(const x of [-86,86])this.box(group,[x,8,z],[3,18,3],'#4382a5','门机支腿');}this.box(group,[0,5,-101],[175,10,35],'#4a7186','生产车间演示体块');this.box(group,[75,3,102],[30,6,22],'#5e8c9b','梁场管理区');this.label(group,[0,26,-110],'1# 智慧梁场 / 存梁待架区');
+   const prototypes=await Promise.all([0,1,2,3].map(i=>this.readGLB('models/yard-beam-'+i+'.glb')));for(const code of this.project.yardCodes){const r=this.byCode.get(code),root=prototypes[r.yardModel].scene.clone(true);root.position.copy(vector(r.yardPosition));root.traverse(o=>{if(o.isMesh){o.material=new T.MeshStandardMaterial({color:YARD,roughness:.85});o.userData.code=code;this.pickables.push(o);}});root.code=code;group.add(root);this.yardModels.push({root,code,ready:true});if(r.alias==='Y-0231')this.label(group,[r.yardPosition[0],6,r.yardPosition[2]],r.alias+' / 存梁待架','#80f3df',code);}
+   this.yardReady=true;this.syncVisibility();
+  });
  }
- async loadLaunch(){
-  if(this.models.launch)return;
-  await this.busy('正在载入顶推演示钢桁梁',async()=>{this.models.launch=await this.model('models/launch-components.glb',this.frames.launch,{asset:'launch'});this.launchEntities=[];
-   for(let x of [-60,-30,0,30,60,90]){this.launchEntities.push(this.box(this.frames.launch,[x,2,0],[4,44,4],'#355773','顶推支承演示台座'));this.launchEntities.push(this.box(this.frames.launch,[x,4.5,0],[4,44,1],'#4b95ad','顶推滑道'))}
-   this.guideEntity=this.box(this.frames.launch,[62,7,0],[45,2,1],'#43b9d0','前导梁（流程示意）');this.launchEntities.push(this.guideEntity);this.syncVisibility();});
- }
- async setModule(module,view='actual'){
-  const serial=(this.moduleSerial||0)+1;this.moduleSerial=serial;this.module=module;this.view=view;this.clearSelection();
-  if(module==='yard'||module==='site')await this.loadYard();else if(module==='management')await this.loadBridge('jhy');else if(module==='launch')await this.loadLaunch();else if(module==='portal'||module==='fusion')await this.loadBridge('wj');
-  if(serial!==this.moduleSerial)return;this.syncVisibility();this.applyProgress();this.showDevices(module==='site'? 'yard':null);this.focus(module);this.viewer.scene.requestRender();
- }
- syncVisibility(){
-  for(const[key,m]of Object.entries(this.models)){m.show=(key==='wj'||key==='wj-terrain')&&['portal','fusion'].includes(this.module)||(key==='jhy'||key==='jhy-terrain')&&this.module==='management'||key==='launch'&&this.module==='launch';if(key.endsWith('terrain')&&this.underground)m.show=false;}
-  for(const m of this.yardModels)m.show=['yard','site'].includes(this.module)&&this.stageState[m.code]?.stage!==7;
-  for(const e of this.yardEntities||[])e.show=['yard','site'].includes(this.module);
-  for(const e of this.launchEntities||[])e.show=this.module==='launch';
-  this.viewer.scene.globe.show=!this.underground;
- }
- focus(module=this.module,animate=true){
-  let center,range,pitch=-.57,heading=.2;
-  if(['yard','site'].includes(module)){center=this.local(this.frames.yard,[0,5,0]);range=370;pitch=-.78;heading=.12;}
-  else if(module==='launch'){center=this.local(this.frames.launch,[25,7,0]);range=200;pitch=-.4;heading=.5;}
-  else if(module==='management'){const beams=this.records.filter(r=>r.asset==='jhy'&&r.category==='箱梁'&&r.spanIndex<2),p=[0,0,0];for(const r of beams)for(let i=0;i<3;i++)p[i]+=r.center[i]/beams.length;center=this.local(this.frames.jhy,p);range=240;pitch=-.47;heading=-.6;}
-  else{const bid='wj',a=this.project.assets[bid],p=a.bounds[0].map((v,i)=>(v+a.bounds[1][i])/2);p[1]=10;center=this.local(this.frames[bid],p);range=2600;heading=-.5;}
-  this.currentFocus={center,range,pitch,heading};this.viewer.camera.flyToBoundingSphere(new C.BoundingSphere(center,1),{offset:new C.HeadingPitchRange(heading,pitch,range),duration:animate?1.2:0});
- }
- earth(){const p=C.Cartographic.fromCartesian(this.currentFocus.center);this.viewer.camera.flyTo({destination:C.Cartesian3.fromRadians(p.longitude,p.latitude,14000000),duration:1.5});}
- setUnderground(){this.underground=!this.underground;this.syncVisibility();this.viewer.scene.requestRender();return this.underground;}
- updateState(state){this.stageState=state.beams;this.applyProgress();this.syncVisibility();this.viewer.scene.requestRender();}
+ async loadLaunch(){if(this.models.launch)return;if(this.promises.launch)return this.promises.launch;return this.promises.launch=this.busy('正在载入顶推演示钢桁梁',async()=>{const glb=await this.readGLB('models/launch-components.glb.gz'),root=glb.scene;root.traverse(o=>{if(o.isMesh){o.material=new T.MeshStandardMaterial({color:'#91adb9',roughness:.6,metalness:.18});o.userData.asset='launch';this.pickables.push(o);}});this.models.launch={root,ready:true,rows:this.records.filter(r=>r.asset==='launch')};this.scene.add(root);const support=this.launchGroup=new T.Group();this.scene.add(support);for(const x of [-60,-30,0,30,60,90]){this.box(support,[x,2,0],[4,4,44],'#617f92','顶推支承演示台座');this.box(support,[x,4.5,0],[4,1,44],'#6bb1c7','顶推滑道');}this.guideEntity=this.box(support,[62,7,0],[45,1,2],'#43b9d0','前导梁（流程示意）');this.syncVisibility();});}
+ async setModule(module,view='actual'){const token=(this.moduleSerial||0)+1;this.moduleSerial=token;this.module=module;this.view=view;this.earthMode=false;this.clearSelection();if(['yard','site'].includes(module))await this.loadYard();else if(module==='management')await this.loadBridge('jhy');else if(module==='launch')await this.loadLaunch();else await this.loadBridge('wj');if(token!==this.moduleSerial)return;this.syncVisibility();this.applyProgress();this.showDevices(module==='site'?'yard':null);this.focus(module);}
+ syncVisibility(){for(const [key,m]of Object.entries(this.models)){m.root.visible=!this.earthMode&&((['wj','wj-terrain'].includes(key)&&['portal','fusion'].includes(this.module))||(['jhy','jhy-terrain'].includes(key)&&this.module==='management')||(key==='launch'&&this.module==='launch'));if(key.endsWith('terrain')&&this.underground)m.root.visible=false;}if(this.yardGroup)this.yardGroup.visible=!this.earthMode&&['yard','site'].includes(this.module);for(const m of this.yardModels)m.root.visible=this.stageState[m.code]?.stage!==7;if(this.launchGroup)this.launchGroup.visible=!this.earthMode&&this.module==='launch';if(this.earthGroup)this.earthGroup.visible=this.earthMode;for(const d of this.devices)d.visible=!this.earthMode;this.requestRender();}
+ frame(center,range,heading=.2,pitch=-.57,animate=true){const target=vector(center),offset=new T.Vector3(Math.sin(heading)*Math.cos(pitch),-Math.sin(pitch),Math.cos(heading)*Math.cos(pitch)).multiplyScalar(range);this.controls.target.copy(target);this.camera.position.copy(target).add(offset);this.camera.near=Math.max(.035,Math.min(1,range/2500));this.camera.far=Math.max(10000,range*12);this.camera.updateProjectionMatrix();this.controls.update();this.currentFocus={center:target.clone(),range,heading,pitch};this.requestRender();}
+ focus(module=this.module,animate=true){this.earthMode=false;this.syncVisibility();if(['yard','site'].includes(module))this.frame([0,5,0],365,.12,-.78,animate);else if(module==='launch')this.frame([25,7,0],220,.55,-.4,animate);else if(module==='management'){const rs=this.records.filter(r=>r.asset==='jhy'&&r.category==='箱梁'&&r.spanIndex<2),p=[0,0,0];for(const r of rs)for(let i=0;i<3;i++)p[i]+=r.center[i]/rs.length;this.frame(p,240,1.1,-.52,animate);}else{const a=this.project.assets.wj,p=a.bounds[0].map((v,i)=>(v+a.bounds[1][i])/2);p[1]=8;this.frame(p,2900,1.15,-.62,animate);}}
+ focusYardCamera(){this.frame([0,4,0],250,.15,-.35);}
+ async earth(){if(!this.earthGroup){const g=this.earthGroup=new T.Group();this.scene.add(g);const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=512;const ctx=canvas.getContext('2d');const images=await Promise.all(['west','east'].map(async side=>{const i=new Image();i.src='textures/earth-'+side+'.jpg';await i.decode();return i;}));ctx.drawImage(images[0],0,0,512,512);ctx.drawImage(images[1],512,0,512,512);const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;const earth=new T.Mesh(new T.SphereGeometry(100,64,32),new T.MeshStandardMaterial({map:texture,roughness:1}));g.add(earth);g.rotation.y=2.55;const marker=new T.Mesh(new T.SphereGeometry(1.8,12,8),new T.MeshBasicMaterial({color:'#58e9df'}));const lon=T.MathUtils.degToRad(119.85),lat=T.MathUtils.degToRad(32.1);marker.position.set(101*Math.cos(lat)*Math.cos(lon),101*Math.sin(lat),-101*Math.cos(lat)*Math.sin(lon));g.add(marker);g.userData.approximateLocation=true;}this.clearSelection();this.earthMode=true;this.syncVisibility();this.frame([0,0,0],310,.1,-.15);}
+ setUnderground(){this.underground=!this.underground;this.syncVisibility();return this.underground;}
+ componentDone(r){if(r.category==='箱梁'&&this.stageState[r.code])return this.stageState[r.code].stage===7?1:0;if(!this.completedUnits)return r.done;const unit=this.spanUnits?.find(u=>r.sourceUnit.startsWith(u));return unit?Number(this.completedUnits.has(unit)):1;}
+ updateState(state){this.stageState=state.beams;this.applyProgress();this.syncVisibility();}
  applyProgress(){
-  const m=this.models.jhy;if(!m?.ready)return;
-  const table=m.featureTables?.[0];if(table){for(const r of this.records){if(r.asset!=='jhy'||r.category!=='箱梁')continue;const b=this.stageState[r.code];if(b)table.getFeature(r.featureId).setProperty('done',b.stage===7?1:0);}}
-  if(this.view==='compare')m.style=new C.Cesium3DTileStyle({color:{conditions:[["${late} === 1","color('#ff6678', 1)"],["true","color('#38dba0', .95)"]]}});
-  else if(this.view==='planned')m.style=new C.Cesium3DTileStyle({color:"color('#51c6e8', .7)"});
-  else m.style=new C.Cesium3DTileStyle({color:{conditions:[["${done} === 1","color('#2c99ff', 1)"],["true","color('#a7c4dd', .13)"]]}});
-  this.viewer.scene.requestRender();
+  const stateBeams=Object.values(this.stageState);this.spanUnits=[...new Set(stateBeams.map(b=>this.byCode.get(b.code)?.sourceUnit).filter(Boolean))];this.completedUnits=new Set(this.spanUnits.filter(u=>stateBeams.filter(b=>this.byCode.get(b.code)?.sourceUnit===u).every(b=>b.stage===7)));
+  for(const bid of ['wj','jhy']){const m=this.models[bid];if(!m)continue;const progress=bid==='jhy'&&this.module==='management'&&this.view!=='appearance';m.geometry.attributes.color.array.set(m.baseColors);const solid=[],ghost=[],edges=[];for(const r of m.rows){if((this.deckStage>=1&&['铺装','道路铺装','道路标线'].includes(r.category))||(this.deckStage>=2&&r.category==='调平层'))continue;edges.push(m.edgeIndex.subarray(r.edgeStart,r.edgeStart+r.edgeCount));const done=this.componentDone(r);if(progress&&this.view!=='compare'&&this.view!=='planned'&&!done)ghost.push(m.fullIndex.subarray(r.indexStart,r.indexStart+r.indexCount));else solid.push(m.fullIndex.subarray(r.indexStart,r.indexStart+r.indexCount));let c=null;if(progress){if(this.view==='compare')c=new T.Color(r.late?'#ff6678':'#38dba0');else if(this.view==='planned')c=new T.Color('#51c6e8');else if(!['铺装','道路铺装','道路标线','护栏','调平层'].includes(r.category))c=new T.Color('#2c99ff');}if(c)for(let i=r.vertexStart;i<r.vertexStart+r.vertexCount;i++)m.geometry.attributes.color.setXYZ(i,c.r,c.g,c.b);}
+   m.geometry.attributes.color.needsUpdate=true;m.geometry.setIndex(new T.BufferAttribute(concat(solid),1));m.wire.geometry.setIndex(new T.BufferAttribute(concat(edges),1));m.ghost.geometry.setIndex(new T.BufferAttribute(concat(ghost),1));m.ghost.visible=progress&&ghost.length>0;m.ghost.geometry.computeBoundingSphere();m.geometry.computeBoundingSphere();
+  }this.applyDisplay();
  }
  setProgressView(view){this.view=view;this.applyProgress();}
- clearSelection(){if(this.selected){this.selected.feature.color=this.selected.color;this.selected=null;}for(const m of this.yardModels)if(m._selected){m.color=C.Color.fromCssColorString('#b5c9d2');m._selected=false;}}
- selectCode(code,focus=true){
-  const r=this.byCode.get(code);if(!r)return;this.clearSelection();
-  const yard=this.yardModels.find(m=>m.code===code&&m.show);
-  if(yard){yard.color=C.Color.fromCssColorString('#56e5cb');yard._selected=true;if(focus){const p=r.yardPosition;this.viewer.camera.flyToBoundingSphere(new C.BoundingSphere(this.local(this.frames.yard,[p[0],3,p[2]]),1),{offset:new C.HeadingPitchRange(.15,-.55,90),duration:.7});}}
-  else{const model=this.models[r.asset],feature=model?.featureTables?.[0]?.getFeature(r.featureId);if(feature){this.selected={feature,color:C.Color.clone(feature.color)};feature.color=C.Color.fromCssColorString('#4ce5d5');}if(focus&&r.center&&this.frames[r.asset])this.viewer.camera.flyToBoundingSphere(new C.BoundingSphere(this.local(this.frames[r.asset],r.center),1),{offset:new C.HeadingPitchRange(.2,-.55,r.category==='箱梁'?85:65),duration:.8});}
-  this.viewer.scene.requestRender();
- }
- pick(position){
-  const p=this.viewer.scene.pick(position);if(!p)return;
-  if(p.id?.properties?.deviceId){this.onDevice(p.id.properties.deviceId.getValue());return;}
-  const direct=p.id?.code||p.primitive?.id?.code||p.id?.properties?.code?.getValue();const code=direct||p.getProperty?.('code');if(code&&this.byCode.has(code)){this.selectCode(code,false);this.onPick(code);}
- }
- showDevices(where,record=null){
-  for(const e of this.devices)this.viewer.entities.remove(e);this.devices=[];if(!where)return;
-  const frame=where==='yard'?this.frames.yard:this.frames[record?.asset||'jhy'],origin=where==='yard'?[0,0,0]:record.center;
-  const places=where==='yard'?[[85,16,50],[-65,16,-60],[70,3,95]]:[[origin[0]+25,origin[1]+8,origin[2]+15],[origin[0]-25,origin[1]+8,origin[2]-15]];
-  places.forEach((p,i)=>{const deviceId=(where==='yard'?'CAM-YARD-':'CAM-SITE-')+(i+1);const text=i===2?'考勤闸机':'监控 '+String(i+1).padStart(2,'0');const e=this.viewer.entities.add({position:this.local(frame,p),point:{pixelSize:14,color:C.Color.fromCssColorString(i===2?'#5bdcaa':'#44ccea'),outlineColor:C.Color.fromCssColorString('#ffffff'),outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text,font:'15px Microsoft YaHei',pixelOffset:new C.Cartesian2(0,-24),fillColor:C.Color.fromCssColorString('#9beaff'),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,outlineColor:C.Color.fromCssColorString('#051526'),disableDepthTestDistance:Number.POSITIVE_INFINITY},properties:{deviceId}});this.devices.push(e);});this.viewer.scene.requestRender();
- }
- startLaunchDistance(distance){this.launchDistance=distance;const m=this.models.launch;if(m)m.modelMatrix=C.Matrix4.multiplyByTranslation(this.frames.launch,new C.Cartesian3(distance,0,0),new C.Matrix4());if(this.guideEntity)this.guideEntity.position=this.local(this.frames.launch,[62+distance,7,0]);this.viewer.scene.requestRender();}
- capture(){return this.viewer.scene.canvas.captureStream(15);}
- getModelFeatures(asset){return this.models[asset]?.featureTables?.[0];}
+ cycleDeck(){this.deckStage=((this.deckStage||0)+1)%3;this.clearSelection();this.applyProgress();this.onStatus(['显示完整桥面：沥青铺装、调平层与标线','隐藏铺装及标线，查看调平层','隐藏铺装与调平层，查看箱梁及梁端构造'][this.deckStage]);return this.deckStage;}
+ setDisplay(mode){this.display=mode;this.applyDisplay();}
+ applyDisplay(){for(const bid of ['wj','jhy']){const m=this.models[bid];if(!m)continue;m.mesh.visible=this.display!=='wire';m.wire.visible=this.display!=='solid';m.mesh.material.polygonOffset=this.display==='outline';m.mesh.material.polygonOffsetFactor=0;m.mesh.material.polygonOffsetUnits=1;m.wire.material.depthTest=this.display!=='wire';}this.requestRender();}
+ clearSelection(){if(this.selected){this.selected.mesh.removeFromParent();this.selected.mesh.geometry.dispose();this.selected.mesh.material.dispose();this.selected=null;}for(const m of this.yardModels)m.root.traverse(o=>{if(o.isMesh)o.material.color.set(YARD);});}
+ selectCode(code,focus=true){const r=this.byCode.get(code);if(!r)return;this.clearSelection();const yard=this.yardModels.find(m=>m.code===code&&visible(m.root));if(yard){yard.root.traverse(o=>{if(o.isMesh)o.material.color.set('#56e5cb');});if(focus)this.frame([r.yardPosition[0],3,r.yardPosition[2]],90,.15,-.55);}else{const m=this.models[r.asset];if(m?.geometry){const g=new T.BufferGeometry();g.setAttribute('position',m.geometry.attributes.position);g.setAttribute('normal',m.geometry.attributes.normal);g.setIndex(new T.BufferAttribute(m.fullIndex.slice(r.indexStart,r.indexStart+r.indexCount),1));const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:'#4ce5d5',roughness:.75,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));mesh.renderOrder=3;m.root.add(mesh);this.selected={record:r,mesh};}if(focus&&r.center)this.frame(r.center,r.category==='箱梁'?85:65,.2,-.55);}this.requestRender();}
+ pickAt(x,y){const rect=this.renderer.domElement.getBoundingClientRect();this.pointer.set((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1);this.scene.updateMatrixWorld(true);this.raycaster.setFromCamera(this.pointer,this.camera);const hits=this.raycaster.intersectObjects(this.pickables.filter(visible),false);for(const hit of hits){const o=hit.object;if(o.userData.deviceId){this.onDevice(o.userData.deviceId);return{deviceId:o.userData.deviceId};}let code=o.userData.code;if(!code&&hit.faceIndex!=null){const a=o.geometry.getAttribute('_feature_id_0');if(a){const vertex=o.geometry.index.getX(hit.faceIndex*3),fid=Math.round(a.getX(vertex));code=this.models[o.userData.asset]?.rows[fid]?.code;}}if(code&&this.byCode.has(code)){this.onPick(code);return{code,point:hit.point.toArray()};}}return null;}
+ projectPoint(p){const q=vector(p).project(this.camera);return[(q.x*.5+.5)*innerWidth,(-q.y*.5+.5)*innerHeight];}
+ showDevices(where,record=null){for(const d of this.devices){d.removeFromParent();this.pickables=this.pickables.filter(o=>o!==d);}this.devices=[];for(const l of this.labels.filter(l=>l.device)){l.el.remove();}this.labels=this.labels.filter(l=>!l.device);if(!where)return;const origin=record?.center||[0,0,0],places=where==='yard'?[[85,16,50],[-65,16,-60],[70,3,95]]:[[origin[0]+25,origin[1]+8,origin[2]+15],[origin[0]-25,origin[1]+8,origin[2]-15]];places.forEach((p,i)=>{const id=(where==='yard'?'CAM-YARD-':'CAM-SITE-')+(i+1),sprite=new T.Sprite(new T.SpriteMaterial({color:i===2?'#5bdcaa':'#44ccea',depthTest:false}));sprite.position.copy(vector(p));sprite.scale.set(3.5,3.5,1);sprite.userData.deviceId=id;this.scene.add(sprite);this.devices.push(sprite);this.pickables.push(sprite);const label=this.label(sprite,p,i===2?'考勤闸机':'监控 '+String(i+1).padStart(2,'0'));label.device=true;label.el.style.pointerEvents='auto';label.el.onclick=()=>this.onDevice(id);});this.requestRender();}
+ startLaunchDistance(distance){this.launchDistance=distance;if(this.models.launch)this.models.launch.root.position.x=distance;if(this.guideEntity)this.guideEntity.position.x=62+distance;this.requestRender();}
+ capture(){return this.renderer.domElement.captureStream(15);}
+ getModelFeatures(asset){return this.models[asset]?.features;}
 }

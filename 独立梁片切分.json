@@ -1,0 +1,104 @@
+[
+  {
+    "code": "DJGS-DJ-DY2-JHY-BL-00001",
+    "alias": "Y-0229",
+    "name": "起点控制—1墩 右幅 第1片箱梁",
+    "sourceId": "jhy-00000",
+    "featureId": 0,
+    "section": "DJ-DY2",
+    "sourceUnit": "起点控制—1墩跨",
+    "coordinateSystem": "保留桥梁原工程局部坐标，米",
+    "sourceOrigin": {
+      "east": 464054.16475000005,
+      "north": 3537761.0569999996,
+      "verticalDatum": "1985国家高程基准",
+      "units": "m"
+    },
+    "file": "DJGS-DJ-DY2-JHY-BL-00001.glb",
+    "triangles": 238,
+    "bbox": {
+      "bufferView": 0,
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 258,
+      "min": [
+        -29.656469345092773,
+        17.65829086303711,
+        -8.307259559631348
+      ],
+      "max": [
+        -13.046050071716309,
+        19.47488021850586,
+        19.18716049194336
+      ]
+    }
+  },
+  {
+    "code": "DJGS-DJ-DY2-JHY-BL-00011",
+    "alias": "Y-0230",
+    "name": "1—2墩 右幅 第1片箱梁",
+    "sourceId": "jhy-00014",
+    "featureId": 10,
+    "section": "DJ-DY2",
+    "sourceUnit": "1—2墩跨",
+    "coordinateSystem": "保留桥梁原工程局部坐标，米",
+    "sourceOrigin": {
+      "east": 464054.16475000005,
+      "north": 3537761.0569999996,
+      "verticalDatum": "1985国家高程基准",
+      "units": "m"
+    },
+    "file": "DJGS-DJ-DY2-JHY-BL-00011.glb",
+    "triangles": 238,
+    "bbox": {
+      "bufferView": 0,
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 258,
+      "min": [
+        -43.92087173461914,
+        17.50826072692871,
+        18.19420051574707
+      ],
+      "max": [
+        -27.359270095825195,
+        19.32427978515625,
+        45.595558166503906
+      ]
+    }
+  },
+  {
+    "code": "DJGS-DJ-DY2-JHY-BL-00021",
+    "alias": "Y-0231",
+    "name": "2—3墩 右幅 第1片箱梁",
+    "sourceId": "jhy-00028",
+    "featureId": 21,
+    "section": "DJ-DY2",
+    "sourceUnit": "2—3墩跨",
+    "coordinateSystem": "保留桥梁原工程局部坐标，米",
+    "sourceOrigin": {
+      "east": 464054.16475000005,
+      "north": 3537761.0569999996,
+      "verticalDatum": "1985国家高程基准",
+      "units": "m"
+    },
+    "file": "DJGS-DJ-DY2-JHY-BL-00021.glb",
+    "triangles": 238,
+    "bbox": {
+      "bufferView": 0,
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 258,
+      "min": [
+        -58.155418395996094,
+        17.358259201049805,
+        44.60560989379883
+      ],
+      "max": [
+        -41.62234878540039,
+        19.174259185791016,
+        72.03620147705078
+      ]
+    }
+  }
+]

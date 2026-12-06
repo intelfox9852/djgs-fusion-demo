@@ -1,0 +1,170 @@
+{
+  "title": "丹金高速多智慧场景融合应用部分功能演示系统",
+  "revision": "demo-flow-v1",
+  "sourceDocument": "用户提供的演示流程",
+  "assets": {
+    "wj": {
+      "bytes": 42766656,
+      "features": 6236,
+      "triangles": 1075160,
+      "vertices": 1047549,
+      "bounds": [
+        [
+          -528.164794921875,
+          -66.5,
+          -3.0805299282073975
+        ],
+        [
+          139.27207946777344,
+          22.98349952697754,
+          3108.15185546875
+        ]
+      ],
+      "origin": {
+        "east": 471775.5625,
+        "north": 3509282.729,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "name": "武进特大桥",
+      "sourceSHA256": "02b1915ef3eba59892a19c53ec7b8a5a647217a23a1f8da4e7e10a12579a7799"
+    },
+    "jhy": {
+      "bytes": 60051680,
+      "features": 9668,
+      "triangles": 1472802,
+      "vertices": 1483413,
+      "bounds": [
+        [
+          -462.474853515625,
+          -71.94100189208984,
+          -8.694910049438477
+        ],
+        [
+          111.15142059326172,
+          21.035900115966797,
+          4049.38720703125
+        ]
+      ],
+      "origin": {
+        "east": 464054.16475000005,
+        "north": 3537761.0569999996,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "name": "京杭运河主线高架桥",
+      "sourceSHA256": "9cd73e7212db563d2a2f6d964a666de48ebfd9b1f7fecd9c9baead0ace9e0e73"
+    },
+    "launch": {
+      "bytes": 501768,
+      "features": 92,
+      "triangles": 10096,
+      "vertices": 13232,
+      "bounds": [
+        [
+          -39.964271545410156,
+          3.758975028991699,
+          -19.337507247924805
+        ],
+        [
+          39.964271545410156,
+          16.241025924682617,
+          19.337505340576172
+        ]
+      ],
+      "referenceStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型"
+    }
+  },
+  "yardModels": [
+    {
+      "file": "yard-beam-0.glb",
+      "sha256": "607b8f053db1337bd592d2eaf76801bf9ff2fa40d831856ad719d145ff2fca72",
+      "original": "xiangliang008",
+      "dimensions": [
+        31.018573760986328,
+        1.9021808505058289,
+        2.6122740507125854
+      ]
+    },
+    {
+      "file": "yard-beam-1.glb",
+      "sha256": "c05374ebef1651056caf7bf6b4663d2c1ec1d292360a6c4b4b5e0ee3eab3c418",
+      "original": "xiangliang012",
+      "dimensions": [
+        31.018573760986328,
+        1.9021808505058289,
+        2.6122740507125854
+      ]
+    },
+    {
+      "file": "yard-beam-2.glb",
+      "sha256": "19326501cae1547833e894a64512f4e07dcb19f8377d5552b13fb606eb90572d",
+      "original": "xiangliang010",
+      "dimensions": [
+        31.018573760986328,
+        1.9021835327148438,
+        2.6122777462005615
+      ]
+    },
+    {
+      "file": "yard-beam-3.glb",
+      "sha256": "179d60ca242677acb3240e45518fb3a3dce7e5b368911ccca7bd7847e06da1af",
+      "original": "xiangliang014",
+      "dimensions": [
+        31.018573760986328,
+        1.9021835327148438,
+        2.6122777462005615
+      ]
+    }
+  ],
+  "yardCodes": [
+    "DJGS-DJ-DY2-JHY-BL-00021",
+    "DJGS-DJ-DY2-JHY-BL-00022",
+    "DJGS-DJ-DY2-JHY-BL-00023",
+    "DJGS-DJ-DY2-JHY-BL-00024",
+    "DJGS-DJ-DY2-JHY-BL-00025",
+    "DJGS-DJ-DY2-JHY-BL-00026",
+    "DJGS-DJ-DY2-JHY-BL-00027",
+    "DJGS-DJ-DY2-JHY-BL-00028",
+    "DJGS-DJ-DY2-JHY-BL-00029",
+    "DJGS-DJ-DY2-JHY-BL-00030",
+    "DJGS-DJ-DY2-JHY-BL-00031",
+    "DJGS-DJ-DY2-JHY-BL-00032",
+    "DJGS-DJ-DY2-JHY-BL-00033",
+    "DJGS-DJ-DY2-JHY-BL-00034",
+    "DJGS-DJ-DY2-JHY-BL-00035",
+    "DJGS-DJ-DY2-JHY-BL-00036",
+    "DJGS-DJ-DY2-JHY-BL-00037",
+    "DJGS-DJ-DY2-JHY-BL-00038",
+    "DJGS-DJ-DY2-JHY-BL-00039",
+    "DJGS-DJ-DY2-JHY-BL-00040",
+    "DJGS-DJ-DY2-JHY-BL-00041",
+    "DJGS-DJ-DY2-JHY-BL-00042",
+    "DJGS-DJ-DY2-JHY-BL-00043",
+    "DJGS-DJ-DY2-JHY-BL-00044"
+  ],
+  "sections": [
+    "DJ-DY1",
+    "DJ-DY2",
+    "DJ-DY3",
+    "DJ-DY4",
+    "DJ-DY5",
+    "DJ-JT1",
+    "DJ-JT2",
+    "DJ-WJ1"
+  ],
+  "codeRule": "项目—标段—分部分项—构件；DJGS / DJ-DY2 / JHY-BL / 00001",
+  "dataMode": "演示仿真数据",
+  "yardName": "中交一公局港发（江苏）建筑科技有限公司",
+  "yardAddress": "镇江新区大路镇滨江大道868号",
+  "yardLocationStatus": "演示定位，待现场控制点校准",
+  "launchGeometryStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型",
+  "statistics": {
+    "codedComponents": 15996,
+    "yardInstances": 24,
+    "installedSpans": 2,
+    "installedBeams": 20
+  },
+  "edition": "GitHub Pages static v1.0.0",
+  "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步"
+}

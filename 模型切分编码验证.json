@@ -1,0 +1,40 @@
+{
+  "codedComponents": 15996,
+  "uniqueCodes": true,
+  "yardInstances": 24,
+  "sourceBridgeFilesUnchanged": true,
+  "assets": [
+    {
+      "asset": "wj",
+      "features": 6236,
+      "triangles": 1075160,
+      "allVerticesHaveFeatureId": true,
+      "eachTriangleHasOneComponent": true,
+      "embeddedCodesMatchRegistry": true,
+      "finitePositionsAndNormals": true
+    },
+    {
+      "asset": "jhy",
+      "features": 9668,
+      "triangles": 1472802,
+      "allVerticesHaveFeatureId": true,
+      "eachTriangleHasOneComponent": true,
+      "embeddedCodesMatchRegistry": true,
+      "finitePositionsAndNormals": true
+    },
+    {
+      "asset": "launch",
+      "features": 92,
+      "triangles": 10096,
+      "allVerticesHaveFeatureId": true,
+      "eachTriangleHasOneComponent": true,
+      "embeddedCodesMatchRegistry": true,
+      "finitePositionsAndNormals": true
+    }
+  ],
+  "representativeBindings": {
+    "Y-0229": "DJGS-DJ-DY2-JHY-BL-00001",
+    "Y-0230": "DJGS-DJ-DY2-JHY-BL-00011",
+    "Y-0231": "DJGS-DJ-DY2-JHY-BL-00021"
+  }
+}

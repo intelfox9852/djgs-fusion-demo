@@ -33,8 +33,8 @@
     },
     "jhy": {
       "bytes": 60051680,
-      "features": 14889,
-      "triangles": 2253060,
+      "features": 15593,
+      "triangles": 2265988,
       "vertices": 1483413,
       "bounds": [
         [
@@ -57,7 +57,7 @@
       "name": "京杭运河大桥及主线高架桥",
       "sourceSHA256": "9cd73e7212db563d2a2f6d964a666de48ebfd9b1f7fecd9c9baead0ace9e0e73",
       "fullDetail": true,
-      "gzipBytes": 28439746
+      "gzipBytes": 28613676
     },
     "launch": {
       "bytes": 501768,
@@ -216,12 +216,12 @@
   "yardLocationStatus": "演示定位，待现场控制点校准",
   "launchGeometryStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型",
   "statistics": {
-    "codedComponents": 29839,
+    "codedComponents": 30543,
     "yardInstances": 24,
     "installedSpans": 2,
     "installedBeams": 20
   },
-  "edition": "Three.js WebGPU v1.4.0",
+  "edition": "Three.js WebGPU v1.4.1",
   "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步",
   "renderer": "Three.js r187; WebGPU with WebGL2 fallback"
 }

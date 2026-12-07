@@ -200,6 +200,27 @@
     "主墩下部专图未在120m上部目录中，基础平面部分为总图轮廓",
     "钢构螺栓未逐颗展开；节点共用相同控制坐标，杆件不截短造成人工断开"
   ],
-  "components": 1888,
-  "triangles": 128302
+  "components": 2592,
+  "triangles": 141230,
+  "approachSurfacing": {
+    "spanCount": 22,
+    "carriagewaySegments": 44,
+    "asphalt_m": 0.105,
+    "leveling_m": 0.08,
+    "asphaltSource": "42172e47d5ec",
+    "levelingStatus": "沿用同项目8cm调平层构造",
+    "crossFall": 0.02,
+    "markings": {
+      "lanesPerCarriageway": 4,
+      "width_m": 0.15,
+      "dash_m": 3,
+      "gap_m": 3,
+      "stationPhase": 7708.3,
+      "status": "演示配置，非交安专项施工图"
+    },
+    "taperStations": [
+      7558.001,
+      7708.001
+    ]
+  }
 }

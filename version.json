@@ -1,7 +1,7 @@
 {
-  "version": "v1.4.0",
+  "version": "v1.4.1",
   "edition": "threejs-webgpu-full-detail",
-  "components": 29839,
+  "components": 30543,
   "renderer": "Three.js r187",
   "files": {
     ".gitattributes": {
@@ -18,7 +18,7 @@
     },
     "app.js": {
       "bytes": 45465,
-      "sha256": "8d86ca94948e2bc9f09b9e99bdc516079f1a28edd6112227cf86780ce1bcd52c"
+      "sha256": "6dab7a42c5413c20f2b9879c557ae9bb13e4c4d3f94d4de57df360ad162267f6"
     },
     "imagery.js": {
       "bytes": 1118,
@@ -26,19 +26,19 @@
     },
     "index.html": {
       "bytes": 5053,
-      "sha256": "c2e9f5dc0dd6dd0015086757ebc3cf7ee9c58c1a184114e32f529fe3b6784be4"
+      "sha256": "6864fa27024659157ae4d340a39b3a8287c04d52e7c85be50ae8701e0ee09356"
     },
     "README.md": {
-      "bytes": 5329,
-      "sha256": "145a85fd74d10c2e1c6eed9d0b4daaaff8d1d973ebbeb262c922edb5f38dbc8c"
+      "bytes": 5781,
+      "sha256": "6e8f7f508f5a6bf5d9310f904b33249582dd6caeda2a4d8e343d75ac6d709d61"
     },
     "scene.js": {
       "bytes": 26932,
-      "sha256": "e2671b9c06641d27720984507a4d825c9bba5b37791bb2d517c88879cae8c357"
+      "sha256": "97e652b31f64774ad708c573250fc563022a785bae52ef2363dc0d7c9af5dc79"
     },
     "static-store.js": {
       "bytes": 6167,
-      "sha256": "eb117c9adb3b0be2679e7d4121e1157aed50d52bb65d927b2216208f50764a9c"
+      "sha256": "20e2fb45afb3a1bf94468122fec93858f81f61045eaf8925e2a49b46236df2d0"
     },
     "style.css": {
       "bytes": 24261,
@@ -50,19 +50,19 @@
     },
     "完整建模保留验证.json": {
       "bytes": 5331,
-      "sha256": "ff428313e8a6a984fbf1cd3c7c2540cfb65b6d0c27c80903b9d14ff0e1c3b33e"
+      "sha256": "94eae67b73b2cc426762763b91854eafa5a1902da520606acb863e77ce297f0c"
     },
     "构件编码映射.csv": {
-      "bytes": 3262029,
-      "sha256": "0c9854e1ffc47b68031119ffd3d84ca05786f066bdb3ef23f4b95c4509ccbed1"
+      "bytes": 3353939,
+      "sha256": "ca82d5142ed13e1b2de46d28dba2c153c6ba143f57fb25cc57f9fa9d0a0c19ec"
     },
     "独立梁片切分.json": {
       "bytes": 2675,
       "sha256": "96d5d635f25c0ad631f1467f41c6ffe1538fdf4c677f26bbc6ca94ae2f4899e8"
     },
     "data/components.json": {
-      "bytes": 36048171,
-      "sha256": "5c1e7eee288e9eb2375c2ca5723b6a3cb9be22ce906c498559417a64580caf5d"
+      "bytes": 37000893,
+      "sha256": "8c8a8dba419ed28a4e3fde512e10f062baef1476943a6a68c1b355be9445c52c"
     },
     "data/crossing-roads.json": {
       "bytes": 191317,
@@ -77,8 +77,8 @@
       "sha256": "6f9a66327232dd2805cadef161669998c332c3dfedbe2026337bf8d367ead294"
     },
     "data/jhy-main120.json": {
-      "bytes": 3689,
-      "sha256": "794f76e1a1735f4690518419116424c1a58345829b41786b9bd9e0cc2dc2317b"
+      "bytes": 4224,
+      "sha256": "f5d0308af31b86ac4b473b214d448faa69a5e0ee4e2df5fc943eb734730ea985"
     },
     "data/osm-crossing-roads.geojson": {
       "bytes": 53661,
@@ -90,7 +90,7 @@
     },
     "data/project.json": {
       "bytes": 6397,
-      "sha256": "b428ba39ee8883a1ebd0d07a39fb92a53888cd11bcee125bac30941a848e7f50"
+      "sha256": "d7a44bc90a1e3b50eb3a18ac55053f7d1d765edeb322df6081217e71be3edfe0"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,
@@ -101,8 +101,8 @@
       "sha256": "2db5c88aed44937688d579c686093be393af4a4234ac788514f12a95ccf21b5a"
     },
     "models/jhy-full.glb.gz": {
-      "bytes": 28439746,
-      "sha256": "b7bb1ba15a74ae25e09eb2c327ecc754dd1b052486bcde881b33bf74bb06774c"
+      "bytes": 28613676,
+      "sha256": "c2f7f1afbf2489758ba19b3c3d60a3b1d8eb463c2d7bd06bf62287f6515ba9ac"
     },
     "models/jhy-river-terrain.glb": {
       "bytes": 2002624,

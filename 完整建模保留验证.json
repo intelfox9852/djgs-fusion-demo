@@ -54,19 +54,19 @@
     },
     {
       "asset": "jhy",
-      "features": 14889,
-      "sourceParts": 45807,
-      "triangles": 2253060,
-      "sourceTriangles": 2253060,
-      "faceEdges": 1996459,
+      "features": 15593,
+      "sourceParts": 46511,
+      "triangles": 2265988,
+      "sourceTriangles": 2265988,
+      "faceEdges": 2009387,
       "allSourceTrianglesPreserved": true,
       "originalFaceEdgesPreserved": true,
-      "bytes": 127933668,
-      "gzipBytes": 28439746,
+      "bytes": 128919336,
+      "gzipBytes": 28613676,
       "categories": {
         "箱梁": 1620,
         "铺装": 328,
-        "调平层": 282,
+        "调平层": 326,
         "桩基": 680,
         "墩柱": 660,
         "连接砂浆": 1032,
@@ -75,7 +75,7 @@
         "盖梁": 328,
         "护栏": 568,
         "湿接缝": 1128,
-        "道路标线": 1700,
+        "道路标线": 2360,
         "横隔梁": 2460,
         "梁端构造": 2820,
         "堵头板": 2040,
@@ -93,7 +93,7 @@
         "钢箱梁": 2
       },
       "existingHighwayTriangles": 2124758,
-      "newMainBridgeTriangles": 128302
+      "newMainBridgeTriangles": 141230
     },
     {
       "asset": "jqh",
@@ -184,7 +184,7 @@
       "originalSourceUnchanged": true
     }
   ],
-  "codedComponents": 29839,
+  "codedComponents": 30543,
   "notes": [
     "标线沿用原建模演示配置，不冒充交安专项图",
     "原有80m钢桁参考性质不变",

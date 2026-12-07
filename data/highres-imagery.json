@@ -1,5 +1,5 @@
 {
-  "version": "v1.3.0",
+  "version": "v1.4.0",
   "models": [
     {
       "bridge": "wj",
@@ -122,9 +122,9 @@
       "bridge": "jhy",
       "boundsLocalEN": [
         -1140.5152732361457,
-        -4731.451997776516,
+        -7445.181272107875,
         774.0636628671782,
-        696.0065508862026
+        3409.735825217562
       ],
       "sourceService": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
       "sourceName": "天地图·江苏 / 2021历史影像",
@@ -136,10 +136,10 @@
       "finestAvailableLevel": 19,
       "adoptedLevel": 18,
       "finestLevelReason": "19级抽样与18级插值放大相关系数0.9954；20级无覆盖",
-      "tileCount": 576,
+      "tileCount": 1152,
       "pixels": [
         3191,
-        9046
+        18092
       ],
       "aiModel": "FSRCNN x2",
       "aiScale": 2,
@@ -149,7 +149,7 @@
       "pieces": [
         {
           "v0": 0.0,
-          "v1": 0.15476453681185054,
+          "v1": 0.07738226840592527,
           "original": "textures/jhy-official-0.jpg",
           "ai": "textures/jhy-ai2x-0.jpg",
           "originalPixels": [
@@ -162,8 +162,8 @@
           ]
         },
         {
-          "v0": 0.15476453681185054,
-          "v1": 0.3095290736237011,
+          "v0": 0.07738226840592527,
+          "v1": 0.15476453681185054,
           "original": "textures/jhy-official-1.jpg",
           "ai": "textures/jhy-ai2x-1.jpg",
           "originalPixels": [
@@ -176,8 +176,8 @@
           ]
         },
         {
-          "v0": 0.3095290736237011,
-          "v1": 0.4642936104355516,
+          "v0": 0.15476453681185054,
+          "v1": 0.2321468052177758,
           "original": "textures/jhy-official-2.jpg",
           "ai": "textures/jhy-ai2x-2.jpg",
           "originalPixels": [
@@ -190,8 +190,8 @@
           ]
         },
         {
-          "v0": 0.4642936104355516,
-          "v1": 0.6190581472474022,
+          "v0": 0.2321468052177758,
+          "v1": 0.3095290736237011,
           "original": "textures/jhy-official-3.jpg",
           "ai": "textures/jhy-ai2x-3.jpg",
           "originalPixels": [
@@ -204,8 +204,8 @@
           ]
         },
         {
-          "v0": 0.6190581472474022,
-          "v1": 0.7738226840592527,
+          "v0": 0.3095290736237011,
+          "v1": 0.38691134202962635,
           "original": "textures/jhy-official-4.jpg",
           "ai": "textures/jhy-ai2x-4.jpg",
           "originalPixels": [
@@ -218,8 +218,8 @@
           ]
         },
         {
-          "v0": 0.7738226840592527,
-          "v1": 0.9285872208711032,
+          "v0": 0.38691134202962635,
+          "v1": 0.4642936104355516,
           "original": "textures/jhy-official-5.jpg",
           "ai": "textures/jhy-ai2x-5.jpg",
           "originalPixels": [
@@ -232,17 +232,265 @@
           ]
         },
         {
-          "v0": 0.9285872208711032,
-          "v1": 1.0,
+          "v0": 0.4642936104355516,
+          "v1": 0.5416758788414769,
           "original": "textures/jhy-official-6.jpg",
           "ai": "textures/jhy-ai2x-6.jpg",
           "originalPixels": [
             3191,
-            646
+            1400
           ],
           "aiPixels": [
             6382,
+            2800
+          ]
+        },
+        {
+          "v0": 0.5416758788414769,
+          "v1": 0.6190581472474022,
+          "original": "textures/jhy-official-7.jpg",
+          "ai": "textures/jhy-ai2x-7.jpg",
+          "originalPixels": [
+            3191,
+            1400
+          ],
+          "aiPixels": [
+            6382,
+            2800
+          ]
+        },
+        {
+          "v0": 0.6190581472474022,
+          "v1": 0.6964404156533275,
+          "original": "textures/jhy-official-8.jpg",
+          "ai": "textures/jhy-ai2x-8.jpg",
+          "originalPixels": [
+            3191,
+            1400
+          ],
+          "aiPixels": [
+            6382,
+            2800
+          ]
+        },
+        {
+          "v0": 0.6964404156533275,
+          "v1": 0.7738226840592527,
+          "original": "textures/jhy-official-9.jpg",
+          "ai": "textures/jhy-ai2x-9.jpg",
+          "originalPixels": [
+            3191,
+            1400
+          ],
+          "aiPixels": [
+            6382,
+            2800
+          ]
+        },
+        {
+          "v0": 0.7738226840592527,
+          "v1": 0.851204952465178,
+          "original": "textures/jhy-official-10.jpg",
+          "ai": "textures/jhy-ai2x-10.jpg",
+          "originalPixels": [
+            3191,
+            1400
+          ],
+          "aiPixels": [
+            6382,
+            2800
+          ]
+        },
+        {
+          "v0": 0.851204952465178,
+          "v1": 0.9285872208711032,
+          "original": "textures/jhy-official-11.jpg",
+          "ai": "textures/jhy-ai2x-11.jpg",
+          "originalPixels": [
+            3191,
+            1400
+          ],
+          "aiPixels": [
+            6382,
+            2800
+          ]
+        },
+        {
+          "v0": 0.9285872208711032,
+          "v1": 1.0,
+          "original": "textures/jhy-official-12.jpg",
+          "ai": "textures/jhy-ai2x-12.jpg",
+          "originalPixels": [
+            3191,
             1292
+          ],
+          "aiPixels": [
+            6382,
+            2584
+          ]
+        }
+      ],
+      "attribution": "天地图·江苏 / 江苏省基础地理信息中心",
+      "terms": "https://jiangsu.tianditu.gov.cn/server/statement"
+    },
+    {
+      "bridge": "jqh",
+      "boundsLocalEN": [
+        -860.1138149606413,
+        -2437.4192202035338,
+        747.0459831054322,
+        695.2166284318082
+      ],
+      "sourceService": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
+      "sourceName": "天地图·江苏 / 2021历史影像",
+      "sourceYearLabel": 2021,
+      "acquisitionDate": "服务未注明，年份为图层标识",
+      "sourceGridDegrees": 5.364418129850712e-06,
+      "originalSensorGSD": "服务未注明，不以瓦片层级代替原始采样精度",
+      "effectiveOutputGrid_m": 0.6,
+      "finestAvailableLevel": 19,
+      "adoptedLevel": 18,
+      "finestLevelReason": "19级抽样与18级插值放大相关系数0.9954；20级无覆盖",
+      "tileCount": 294,
+      "pixels": [
+        2679,
+        5222
+      ],
+      "aiModel": "FSRCNN x2",
+      "aiScale": 2,
+      "aiGrid_m": 0.3,
+      "aiMeaning": "仅神经网络视觉增强，不代表0.3米实测分辨率或新增位置精度",
+      "modelSha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+      "pieces": [
+        {
+          "v0": 0.0,
+          "v1": 0.2680965147453083,
+          "original": "textures/jqh-official-0.jpg",
+          "ai": "textures/jqh-ai2x-0.jpg",
+          "originalPixels": [
+            2679,
+            1400
+          ],
+          "aiPixels": [
+            5358,
+            2800
+          ]
+        },
+        {
+          "v0": 0.2680965147453083,
+          "v1": 0.5361930294906166,
+          "original": "textures/jqh-official-1.jpg",
+          "ai": "textures/jqh-ai2x-1.jpg",
+          "originalPixels": [
+            2679,
+            1400
+          ],
+          "aiPixels": [
+            5358,
+            2800
+          ]
+        },
+        {
+          "v0": 0.5361930294906166,
+          "v1": 0.8042895442359249,
+          "original": "textures/jqh-official-2.jpg",
+          "ai": "textures/jqh-ai2x-2.jpg",
+          "originalPixels": [
+            2679,
+            1400
+          ],
+          "aiPixels": [
+            5358,
+            2800
+          ]
+        },
+        {
+          "v0": 0.8042895442359249,
+          "v1": 1.0,
+          "original": "textures/jqh-official-3.jpg",
+          "ai": "textures/jqh-ai2x-3.jpg",
+          "originalPixels": [
+            2679,
+            1022
+          ],
+          "aiPixels": [
+            5358,
+            2044
+          ]
+        }
+      ],
+      "attribution": "天地图·江苏 / 江苏省基础地理信息中心",
+      "terms": "https://jiangsu.tianditu.gov.cn/server/statement"
+    },
+    {
+      "bridge": "xhx",
+      "boundsLocalEN": [
+        -695.3154378497275,
+        -1518.481407146901,
+        963.4748501877766,
+        686.4287184407003
+      ],
+      "sourceService": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
+      "sourceName": "天地图·江苏 / 2021历史影像",
+      "sourceYearLabel": 2021,
+      "acquisitionDate": "服务未注明，年份为图层标识",
+      "sourceGridDegrees": 5.364418129850712e-06,
+      "originalSensorGSD": "服务未注明，不以瓦片层级代替原始采样精度",
+      "effectiveOutputGrid_m": 0.6,
+      "finestAvailableLevel": 19,
+      "adoptedLevel": 18,
+      "finestLevelReason": "19级抽样与18级插值放大相关系数0.9954；20级无覆盖",
+      "tileCount": 224,
+      "pixels": [
+        2765,
+        3675
+      ],
+      "aiModel": "FSRCNN x2",
+      "aiScale": 2,
+      "aiGrid_m": 0.3,
+      "aiMeaning": "仅神经网络视觉增强，不代表0.3米实测分辨率或新增位置精度",
+      "modelSha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+      "pieces": [
+        {
+          "v0": 0.0,
+          "v1": 0.38095238095238093,
+          "original": "textures/xhx-official-0.jpg",
+          "ai": "textures/xhx-ai2x-0.jpg",
+          "originalPixels": [
+            2765,
+            1400
+          ],
+          "aiPixels": [
+            5530,
+            2800
+          ]
+        },
+        {
+          "v0": 0.38095238095238093,
+          "v1": 0.7619047619047619,
+          "original": "textures/xhx-official-1.jpg",
+          "ai": "textures/xhx-ai2x-1.jpg",
+          "originalPixels": [
+            2765,
+            1400
+          ],
+          "aiPixels": [
+            5530,
+            2800
+          ]
+        },
+        {
+          "v0": 0.7619047619047619,
+          "v1": 1.0,
+          "original": "textures/xhx-official-2.jpg",
+          "ai": "textures/xhx-ai2x-2.jpg",
+          "originalPixels": [
+            2765,
+            875
+          ],
+          "aiPixels": [
+            5530,
+            1750
           ]
         }
       ],

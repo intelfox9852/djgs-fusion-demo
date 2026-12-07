@@ -53,6 +53,7 @@
       "outerVertices": 15316,
       "outerTriangles": 28141,
       "riverSurfaceVersion": "v1.3.0",
+      "imageMetadata": "data/highres-imagery.json",
       "water": [
         {
           "id": "wj-river-00",
@@ -110,19 +111,18 @@
       "originalBridgeModelsChanged": false,
       "shorelineSource": "source CAD + © OpenStreetMap contributors ODbL-1.0",
       "aiNotUsedForShoreline": true,
-      "remainingLandWaterOverlap_m2": 0,
-      "imageMetadata": "data/highres-imagery.json"
+      "remainingLandWaterOverlap_m2": 0
     },
     {
       "bridge": "jhy",
       "boundsLocalEN": [
         -1140.5152732361457,
-        -4731.451997776516,
+        -7445.181272107875,
         774.0636628671782,
-        696.0065508862026
+        3409.735825217562
       ],
       "width_m": 1914.578936103324,
-      "length_m": 5427.458548662718,
+      "length_m": 10854.917097325437,
       "origin": {
         "east": 464054.16475000005,
         "north": 3537761.0569999996,
@@ -172,34 +172,182 @@
       "seamVertexCount": 1113,
       "outerVertices": 15407,
       "outerTriangles": 29112,
+      "longitudinalExtentDoubled": true,
+      "previousLength_m": 5427.458548662718,
       "riverSurfaceVersion": "v1.3.0",
+      "imageMetadata": "data/highres-imagery.json",
       "water": [
         {
           "id": "jhy-river-00",
-          "area_m2": 176734.55503261217,
-          "level_m": 1.28,
+          "area_m2": 4320.686457443488,
+          "level_m": 6.05,
+          "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 5
+        },
+        {
+          "id": "jhy-river-01",
+          "area_m2": 196403.0357893029,
+          "level_m": 3.5929999999999995,
           "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
           "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
           "vertices": 6
         },
         {
-          "id": "jhy-river-01",
+          "id": "jhy-river-02",
           "area_m2": 46443.732572862406,
           "level_m": 3.814,
           "levelStatus": "沿用相交原图参考水位",
           "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
           "vertices": 44
+        },
+        {
+          "id": "jhy-river-03",
+          "area_m2": 36631.902555529654,
+          "level_m": 4.75,
+          "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 22
         }
       ],
-      "riverRegions": 2,
-      "riverArea_m2": 223178.2876054747,
+      "riverRegions": 4,
+      "riverArea_m2": 283799.3573751384,
       "riverScope": "原采用河道与公开river/canal岸线；不扩展到池塘",
-      "groundTrianglesRemoved": 628,
+      "groundTrianglesRemoved": 674,
       "originalBridgeModelsChanged": false,
       "shorelineSource": "source CAD + © OpenStreetMap contributors ODbL-1.0",
       "aiNotUsedForShoreline": true,
-      "remainingLandWaterOverlap_m2": 0,
-      "imageMetadata": "data/highres-imagery.json"
+      "remainingLandWaterOverlap_m2": 0
+    },
+    {
+      "bridge": "jqh",
+      "name": "九曲河特大桥",
+      "boundsLocalEN": [
+        -860.1138149606413,
+        -2437.4192202035338,
+        747.0459831054322,
+        695.2166284318082
+      ],
+      "width_m": 1607.1597980660736,
+      "length_m": 3132.635848635342,
+      "origin": {
+        "east": 465462.877,
+        "north": 3541845.194,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "projection": "EPSG:4549 CGCS2000 / 3-degree Gauss-Kruger CM 120E",
+      "geographicAlignmentStatus": "沿用工程坐标，位置待现场控制点核定",
+      "originalSurveyCount": 1088,
+      "verticalScale": 1,
+      "imageMetadata": "data/highres-imagery.json",
+      "riverSurfaceVersion": "v1.3.0",
+      "waterGeometryPreserved": false,
+      "imageId": "js_yxdt_2021 level18 + FSRCNN x2",
+      "imageDate": "年份为图层标识，采集日期未注明",
+      "imageResolution_m": null,
+      "imagePixels": null,
+      "imageSource": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
+      "imageAttribution": "天地图·江苏 / 江苏省基础地理信息中心",
+      "water": [
+        {
+          "id": "jqh-river-00",
+          "area_m2": 1093.6711709591007,
+          "level_m": 6.25,
+          "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 4
+        },
+        {
+          "id": "jqh-river-01",
+          "area_m2": 687.1537957694304,
+          "level_m": 6.2,
+          "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 10
+        },
+        {
+          "id": "jqh-river-02",
+          "area_m2": 1486.3696741942613,
+          "level_m": 6.15,
+          "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 4
+        },
+        {
+          "id": "jqh-river-03",
+          "area_m2": 279.24254882863374,
+          "level_m": 6.35,
+          "levelStatus": "由岸线附近高程推定的展示参考水位，非实测水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 5
+        },
+        {
+          "id": "jqh-river-04",
+          "area_m2": 138273.84200354188,
+          "level_m": 4.734,
+          "levelStatus": "沿用相交原图参考水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 125
+        }
+      ],
+      "riverRegions": 5,
+      "riverArea_m2": 141820.27919329333,
+      "riverScope": "原采用河道与公开river/canal岸线；不扩展到池塘",
+      "groundTrianglesRemoved": 437,
+      "originalBridgeModelsChanged": false,
+      "shorelineSource": "source CAD + © OpenStreetMap contributors ODbL-1.0",
+      "aiNotUsedForShoreline": true,
+      "remainingLandWaterOverlap_m2": 0
+    },
+    {
+      "bridge": "xhx",
+      "name": "新鹤溪河大桥",
+      "boundsLocalEN": [
+        -695.3154378497275,
+        -1518.481407146901,
+        963.4748501877766,
+        686.4287184407003
+      ],
+      "width_m": 1658.790288037504,
+      "length_m": 2204.910125587601,
+      "origin": {
+        "east": 467826.5841959102,
+        "north": 3524687.6764071467,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "projection": "EPSG:4549 CGCS2000 / 3-degree Gauss-Kruger CM 120E",
+      "geographicAlignmentStatus": "沿用工程坐标，位置待现场控制点核定",
+      "originalSurveyCount": 519,
+      "verticalScale": 1,
+      "imageMetadata": "data/highres-imagery.json",
+      "riverSurfaceVersion": "v1.3.0",
+      "waterGeometryPreserved": false,
+      "imageId": "js_yxdt_2021 level18 + FSRCNN x2",
+      "imageDate": "年份为图层标识，采集日期未注明",
+      "imageResolution_m": null,
+      "imagePixels": null,
+      "imageSource": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
+      "imageAttribution": "天地图·江苏 / 江苏省基础地理信息中心",
+      "water": [
+        {
+          "id": "xhx-river-00",
+          "area_m2": 38724.99101508922,
+          "level_m": 4.04,
+          "levelStatus": "沿用相交原图参考水位",
+          "boundaryStatus": "原采用CAD岸线与OSM河道岸线合并，待现场配准",
+          "vertices": 122
+        }
+      ],
+      "riverRegions": 1,
+      "riverArea_m2": 38724.99101508922,
+      "riverScope": "原采用河道与公开river/canal岸线；不扩展到池塘",
+      "groundTrianglesRemoved": 336,
+      "originalBridgeModelsChanged": false,
+      "shorelineSource": "source CAD + © OpenStreetMap contributors ODbL-1.0",
+      "aiNotUsedForShoreline": true,
+      "remainingLandWaterOverlap_m2": 0
     }
   ],
   "license": "OSM source geometry under ODbL; original CAD geometry retained separately",

@@ -1,5 +1,5 @@
 {
-  "version": "v1.2.0",
+  "version": "v1.4.0",
   "models": [
     {
       "bridge": "wj",
@@ -60,12 +60,12 @@
       "bridge": "jhy",
       "boundsLocalEN": [
         -1140.5152732361457,
-        -4731.451997776516,
+        -7445.181272107875,
         774.0636628671782,
-        696.0065508862026
+        3409.735825217562
       ],
       "width_m": 1914.578936103324,
-      "length_m": 5427.458548662718,
+      "length_m": 10854.917097325437,
       "origin": {
         "east": 464054.16475000005,
         "north": 3537761.0569999996,
@@ -117,7 +117,55 @@
       "seamMaximumError_m": 0.0,
       "seamVertexCount": 1113,
       "outerVertices": 15407,
-      "outerTriangles": 29112
+      "outerTriangles": 29112,
+      "longitudinalExtentDoubled": true,
+      "previousLength_m": 5427.458548662718
+    },
+    {
+      "bridge": "jqh",
+      "name": "九曲河特大桥",
+      "boundsLocalEN": [
+        -860.1138149606413,
+        -2437.4192202035338,
+        747.0459831054322,
+        695.2166284318082
+      ],
+      "width_m": 1607.1597980660736,
+      "length_m": 3132.635848635342,
+      "origin": {
+        "east": 465462.877,
+        "north": 3541845.194,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "projection": "EPSG:4549 CGCS2000 / 3-degree Gauss-Kruger CM 120E",
+      "geographicAlignmentStatus": "沿用工程坐标，位置待现场控制点核定",
+      "originalSurveyCount": 1088,
+      "verticalScale": 1,
+      "imageMetadata": "data/highres-imagery.json"
+    },
+    {
+      "bridge": "xhx",
+      "name": "新鹤溪河大桥",
+      "boundsLocalEN": [
+        -695.3154378497275,
+        -1518.481407146901,
+        963.4748501877766,
+        686.4287184407003
+      ],
+      "width_m": 1658.790288037504,
+      "length_m": 2204.910125587601,
+      "origin": {
+        "east": 467826.5841959102,
+        "north": 3524687.6764071467,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "projection": "EPSG:4549 CGCS2000 / 3-degree Gauss-Kruger CM 120E",
+      "geographicAlignmentStatus": "沿用工程坐标，位置待现场控制点核定",
+      "originalSurveyCount": 519,
+      "verticalScale": 1,
+      "imageMetadata": "data/highres-imagery.json"
     }
   ],
   "demSource": "Mapzen/AWS Terrain Tiles; SRTM terrain data courtesy of USGS",

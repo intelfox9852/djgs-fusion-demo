@@ -33,18 +33,18 @@
     },
     "jhy": {
       "bytes": 60051680,
-      "features": 13001,
-      "triangles": 2124758,
+      "features": 14889,
+      "triangles": 2253060,
       "vertices": 1483413,
       "bounds": [
         [
           -462.474853515625,
           -71.94100189208984,
-          -8.694910049438477
+          -681.172119140625
         ],
         [
-          111.15142059326172,
-          21.035900115966797,
+          379.07586669921875,
+          32.44424057006836,
           4049.38720703125
         ]
       ],
@@ -54,10 +54,10 @@
         "verticalDatum": "1985国家高程基准",
         "units": "m"
       },
-      "name": "京杭运河主线高架桥",
+      "name": "京杭运河大桥及主线高架桥",
       "sourceSHA256": "9cd73e7212db563d2a2f6d964a666de48ebfd9b1f7fecd9c9baead0ace9e0e73",
       "fullDetail": true,
-      "gzipBytes": 27008967
+      "gzipBytes": 28439746
     },
     "launch": {
       "bytes": 501768,
@@ -77,6 +77,58 @@
         ]
       ],
       "referenceStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型"
+    },
+    "jqh": {
+      "name": "九曲河特大桥",
+      "origin": {
+        "east": 465462.877,
+        "north": 3541845.194,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "features": 3993,
+      "triangles": 738484,
+      "fullDetail": true,
+      "gzipBytes": 10171333,
+      "sourceSHA256": "62e6d6f3854ff7ea57db180bd99483e73dd8175549665580853eaf7ea2ea3f5f",
+      "bounds": [
+        [
+          -183.57911682128906,
+          -68.5,
+          -4.067860126495361
+        ],
+        [
+          73.5197982788086,
+          30.165119171142578,
+          1746.1461181640625
+        ]
+      ]
+    },
+    "xhx": {
+      "name": "新鹤溪河大桥",
+      "origin": {
+        "east": 467826.5841959102,
+        "north": 3524687.6764071467,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "features": 2434,
+      "triangles": 485136,
+      "fullDetail": true,
+      "gzipBytes": 7026951,
+      "sourceSHA256": "cf19a72463f99fadd4b664bd986173a08d553da82c39eeb24320e377d52ddbc1",
+      "bounds": [
+        [
+          -85.0985107421875,
+          -68.18900299072266,
+          -178.03286743164062
+        ],
+        [
+          346.0499572753906,
+          23.314420700073242,
+          1010.2409057617188
+        ]
+      ]
     }
   },
   "yardModels": [
@@ -164,12 +216,12 @@
   "yardLocationStatus": "演示定位，待现场控制点校准",
   "launchGeometryStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型",
   "statistics": {
-    "codedComponents": 21524,
+    "codedComponents": 29839,
     "yardInstances": 24,
     "installedSpans": 2,
     "installedBeams": 20
   },
-  "edition": "Three.js WebGPU v1.3.0",
+  "edition": "Three.js WebGPU v1.4.0",
   "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步",
   "renderer": "Three.js r187; WebGPU with WebGL2 fallback"
 }

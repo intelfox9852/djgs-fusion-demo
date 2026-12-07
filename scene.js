@@ -1,8 +1,8 @@
 import * as T from 'three/webgpu';
 import {OrbitControls} from './vendor/three/OrbitControls.js';
 import {GLTFLoader} from './vendor/three/loaders/GLTFLoader.js';
-import {createWaterMaterial,createWaterReflection} from './three-water.mjs';
-import {loadImageryMaterial} from './imagery.js';
+import {createWaterMaterial,createWaterReflection} from './three-water.mjs?v=1.3.0';
+import {loadImageryMaterial} from './imagery.js?v=1.3.0';
 
 const YARD='#b5c9d2',vector=p=>new T.Vector3(...p);
 const concat=arrays=>{const out=new Uint32Array(arrays.reduce((s,a)=>s+a.length,0));let n=0;for(const a of arrays){out.set(a,n);n+=a.length;}return out;};

@@ -169,7 +169,7 @@
     "installedSpans": 2,
     "installedBeams": 20
   },
-  "edition": "Three.js WebGPU v1.2.0",
+  "edition": "Three.js WebGPU v1.3.0",
   "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步",
   "renderer": "Three.js r187; WebGPU with WebGL2 fallback"
 }

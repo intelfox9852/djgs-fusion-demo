@@ -1,5 +1,5 @@
 {
-  "version": "v1.2.0",
+  "version": "v1.3.0",
   "edition": "threejs-webgpu-full-detail",
   "components": 21524,
   "renderer": "Three.js r187",
@@ -17,32 +17,36 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "app.js": {
-      "bytes": 44739,
-      "sha256": "7ce5101bf52f303c0164b1cd9da306b8d75dc6af50f13881a8ac26674cf8f09a"
+      "bytes": 44932,
+      "sha256": "1ee73ce6509306d5c1f174980e1161c9cfdd03ee7f9e18093019da823ccdb6de"
+    },
+    "imagery.js": {
+      "bytes": 1107,
+      "sha256": "219d93d706abd44d966cd42183faa4ae99d53b371ce181339e89c911f2d96510"
     },
     "index.html": {
       "bytes": 4650,
-      "sha256": "40ac946809d6e91ae5d260575eb8a514b968e37331f7b3046e7eb07a57f10426"
+      "sha256": "8f271a6dd982f49455e7b8d7dc7bf9f3f40d1797964ce9996580e3028c468761"
     },
     "README.md": {
-      "bytes": 2414,
-      "sha256": "9dba880f9dde151730a012076c21babed1f487dde7e1a35a04e8d23d5e5a7530"
+      "bytes": 3876,
+      "sha256": "ea561bb75b1d706636a33e9e3c3b3e2b89cf4bbeb5d4ea0d358933ca4d8fe1b3"
     },
     "scene.js": {
-      "bytes": 22063,
-      "sha256": "121d383bf6cc596614879a4e6d47e396eaa80fa71abe762a19a6b74b53dae64b"
+      "bytes": 24577,
+      "sha256": "88665ee2cbb0f2831f6898685c1ff59d363ce3c05e787060bd5a4fedfd15026f"
     },
     "static-store.js": {
       "bytes": 6167,
-      "sha256": "4980e8e3053d731d465d080ad45ebca01fe68c073ea58b1eee34019c1eb7f5ea"
+      "sha256": "fd82e8446e3253ce121de07639f18825e70c41af84dbcd00f6559e551c68155d"
     },
     "style.css": {
-      "bytes": 23163,
-      "sha256": "8384e01434a5ebadb42591ce4b64f8ace56e078c6918cca7e1207ac9f90e83e5"
+      "bytes": 23671,
+      "sha256": "bbf7986e4a540a25fe912175e7792f92f83f215b11f3308e986383f16394cbb3"
     },
     "three-water.mjs": {
-      "bytes": 6355,
-      "sha256": "cd51be200f50a3d05a05e28b072176dfb8dc6d3ea98d24503bb4f14c4b7ae869"
+      "bytes": 6983,
+      "sha256": "b2b418ebf3764e0be5409803737492bc71ab9e4baea64faf46b539233a337aea"
     },
     "完整建模保留验证.json": {
       "bytes": 2714,
@@ -60,13 +64,25 @@
       "bytes": 25468518,
       "sha256": "3d4a36cbcfb9df512008a5322f96fbb52a0a37488456b3482ff716c75c96c26e"
     },
+    "data/highres-imagery.json": {
+      "bytes": 7427,
+      "sha256": "c8da259743e0ccd9b80bafbc2dfba9bf698c2c8d00bacef75c9e75c87737d4a7"
+    },
     "data/initial-state.json": {
       "bytes": 1639650,
       "sha256": "6f9a66327232dd2805cadef161669998c332c3dfedbe2026337bf8d367ead294"
     },
+    "data/osm-rivers-clipped.geojson": {
+      "bytes": 2479,
+      "sha256": "a326c04945ed5cc1f9f3e466191e82b81365ba1a6c64081575ee7faabadf4be7"
+    },
     "data/project.json": {
       "bytes": 5032,
-      "sha256": "a2a94b4521bc437b0a9953824a35e86fbef1a2f862c631c9635ff25c7f7109eb"
+      "sha256": "254215d53ee775d44f1bec58459b285a2f9441ceff0e032f86283ee3b4c6cad6"
+    },
+    "data/river-surfaces.json": {
+      "bytes": 7422,
+      "sha256": "8cae2d86ff21f07d7d061469e00b9d419eaeb94bd37fe02e5dfcbb45d9eedd5a"
     },
     "data/satellite-terrain.json": {
       "bytes": 4072,
@@ -75,6 +91,10 @@
     "models/jhy-full.glb.gz": {
       "bytes": 27008967,
       "sha256": "11bdc0a2440e9efd25044196b1b14d57168b862b7fd5152830933046e006c279"
+    },
+    "models/jhy-river-terrain.glb": {
+      "bytes": 995112,
+      "sha256": "9f0c1261e8df944e91c73759b7f4d4301c502350b9e5a7abff5677d282bf279c"
     },
     "models/jhy-satellite-terrain.glb": {
       "bytes": 961592,
@@ -91,6 +111,10 @@
     "models/wj-full.glb.gz": {
       "bytes": 21375090,
       "sha256": "4866439a0d693cd2c7de988fdd7d2dd95f58baa997ff616d54a903013a3bede3"
+    },
+    "models/wj-river-terrain.glb": {
+      "bytes": 1785244,
+      "sha256": "ee0aecd645c013913a662947b004d28d847a4ce41889c8f9e8c730cb33b8aa52"
     },
     "models/wj-satellite-terrain.glb": {
       "bytes": 1401264,
@@ -136,13 +160,117 @@
       "bytes": 12067,
       "sha256": "919864197d2f27a165420331d47458614a056c36dcdf306ce89ed2248bd0041d"
     },
+    "textures/jhy-ai2x-0.jpg": {
+      "bytes": 4654701,
+      "sha256": "494f539a408b6c3c3e508fa38fa62f082547f24b9c0113e174af16e681de8151"
+    },
+    "textures/jhy-ai2x-1.jpg": {
+      "bytes": 4896419,
+      "sha256": "ffc7d2ea686aa3b3df9b6fd2dbfef646d131c033ec5edcc0a69cd66488470266"
+    },
+    "textures/jhy-ai2x-2.jpg": {
+      "bytes": 4628807,
+      "sha256": "cec0b1a2d718e0a86da517de48edadf70f5482d01198ec16e9b9e2a1ad42dd2d"
+    },
+    "textures/jhy-ai2x-3.jpg": {
+      "bytes": 4310070,
+      "sha256": "d0f69d93c4d083cf18f1c1c973032bf3a48e4b7004adaf94c14af2877d3529dc"
+    },
+    "textures/jhy-ai2x-4.jpg": {
+      "bytes": 4559083,
+      "sha256": "f02af397c337a273ce8bb3e304a95484e8c2d6e49d36da441c36d87945b24f55"
+    },
+    "textures/jhy-ai2x-5.jpg": {
+      "bytes": 4597123,
+      "sha256": "24c8c47e8f1fd231370b6c077c8d8f1b94c949abc42b670b9bcc53a31ca2ed10"
+    },
+    "textures/jhy-ai2x-6.jpg": {
+      "bytes": 2224615,
+      "sha256": "bc73e480e8709634d66b80fb77de643547134e161866ff6736d218db8112b090"
+    },
+    "textures/jhy-official-0.jpg": {
+      "bytes": 1791962,
+      "sha256": "b568185f20414d56f3807ddcdedd2e5fd28827021cb0369d9eee001e8f8b4966"
+    },
+    "textures/jhy-official-1.jpg": {
+      "bytes": 1881305,
+      "sha256": "815ab7067d05b21f9a426ca3a9e8d2d132d5042b841ad503c959aa796a5baadd"
+    },
+    "textures/jhy-official-2.jpg": {
+      "bytes": 1771973,
+      "sha256": "c1fd9465c283ad48ee481ec159e3e7c428771aadaee9cfa1301caaed2f282fa5"
+    },
+    "textures/jhy-official-3.jpg": {
+      "bytes": 1633983,
+      "sha256": "0554a41cd7507193624dbaab524288b0db3e7932e7ab2f3c625d5736755851dd"
+    },
+    "textures/jhy-official-4.jpg": {
+      "bytes": 1738823,
+      "sha256": "650bf2bab51303f24b984aa2006c570aba817c90b163d8f92b3a3ed908723531"
+    },
+    "textures/jhy-official-5.jpg": {
+      "bytes": 1760278,
+      "sha256": "92764398f79e7db1fd3efe37480fab10fc4e5eb5db81e59592c6096e58c0db11"
+    },
+    "textures/jhy-official-6.jpg": {
+      "bytes": 844940,
+      "sha256": "2fc0576003f0da96abb036318b91626ad2855be936ad84b3318c78ffacd6c97e"
+    },
     "textures/jhy-satellite.jpg": {
       "bytes": 61427,
       "sha256": "d9dbc61540d50a897eb9e9baa63630f9b096777cbc9b992e0c25f4b50f8e07d9"
     },
     "textures/NOTICE.md": {
-      "bytes": 532,
-      "sha256": "ca03811dcec19c6ae03c986d6bdd5a04ba9f43df87148d01f04e966ef24d0690"
+      "bytes": 1027,
+      "sha256": "f879c494a3d8aa5fe083f98fa1fc75ba780c7857056425b63edc24adf298e2ea"
+    },
+    "textures/wj-ai2x-0.jpg": {
+      "bytes": 6399813,
+      "sha256": "2e2526a7fa73ba2c8ca93c1af723e3e98eae15823c6d2f3e4d0d2a40d8ade2d7"
+    },
+    "textures/wj-ai2x-1.jpg": {
+      "bytes": 7203150,
+      "sha256": "9ffeb0582ee319d4683233cc205372bbdf837623d204fb504223f5b9760dc284"
+    },
+    "textures/wj-ai2x-2.jpg": {
+      "bytes": 7505705,
+      "sha256": "5b5a09c4f0fee676de233b6bafa252c89e03b97a8211b3f57aa6cd6ec5911db8"
+    },
+    "textures/wj-ai2x-3.jpg": {
+      "bytes": 7120009,
+      "sha256": "b14b6e5dc938271b10b38cfc3d1205008312ec76bc30d0bebbb1eb11bdee8932"
+    },
+    "textures/wj-ai2x-4.jpg": {
+      "bytes": 7544684,
+      "sha256": "a7876e386809f45de9db9c38ac2a0b40d5cc724dde50de602ff71ac38a8a486f"
+    },
+    "textures/wj-ai2x-5.jpg": {
+      "bytes": 4938303,
+      "sha256": "ed7c594a3b2c9d6566a327fccd29ed776fdd95fe31a1d458b12f9497a0c5a92d"
+    },
+    "textures/wj-official-0.jpg": {
+      "bytes": 2439116,
+      "sha256": "02fb7d68277f0f77f8870ac6fb7250519889447dc6b302226a7cc6d90e6b70f1"
+    },
+    "textures/wj-official-1.jpg": {
+      "bytes": 2724737,
+      "sha256": "dd901daf3895759f0d7cc5d28ada59f5eab425a91168498bc59ef6299f309881"
+    },
+    "textures/wj-official-2.jpg": {
+      "bytes": 2836586,
+      "sha256": "629fe9bf2655305d41de379edd65b9c9f00519e6b13b09dfc288c4d54e0d218f"
+    },
+    "textures/wj-official-3.jpg": {
+      "bytes": 2697070,
+      "sha256": "89640dfc62a23ae8f74a577df1ff1bae57e04253b92f983d895750099808201b"
+    },
+    "textures/wj-official-4.jpg": {
+      "bytes": 2846783,
+      "sha256": "c14727e1d9ec25535d19643a8e699854603149763e5cb60dbbd78d762932efc2"
+    },
+    "textures/wj-official-5.jpg": {
+      "bytes": 1869869,
+      "sha256": "54f17f45a8fdf3bad1664cde4d6c24a14da78247f137a99b664225cb0282d1fe"
     },
     "textures/wj-satellite.jpg": {
       "bytes": 77401,

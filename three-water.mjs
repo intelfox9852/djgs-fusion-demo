@@ -75,7 +75,19 @@ export function createWaterReflection({
           ? row4[i] - c.getComponent(i) : c.getComponent(i) - (gl ? row4[i] : 0);
         renderCamera.projectionMatrixInverse.copy(p).invert();
       }
-      return originalRender.call(this, renderScene, renderCamera, ...args);
+      // Several disconnected river meshes may share one reference level.
+      // ReflectorNode hides only the current material. Exclude every water
+      // surface from reflection passes so the target is never sampled while
+      // it is being written, including by another river at a different level.
+      const hidden = [];
+      if (renderCamera === virtual) renderScene.traverse(object => {
+        if (object.userData.water) {
+          hidden.push([object, object.visible]);
+          object.visible = false;
+        }
+      });
+      try { return originalRender.call(this, renderScene, renderCamera, ...args); }
+      finally { for (const [object, value] of hidden) object.visible = value; }
     };
     try { return originalUpdate(frame); }
     finally { renderer.render = originalRender; }

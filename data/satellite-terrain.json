@@ -1,0 +1,126 @@
+{
+  "version": "v1.2.0",
+  "models": [
+    {
+      "bridge": "wj",
+      "boundsLocalEN": [
+        -1325.4489355680998,
+        -3636.683219721075,
+        1044.025464431732,
+        1094.8177299243398
+      ],
+      "width_m": 2369.474399999832,
+      "length_m": 4731.500949645415,
+      "origin": {
+        "east": 471775.5625,
+        "north": 3509282.729,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "projection": "EPSG:4549 CGCS2000 / 3-degree Gauss-Kruger CM 120E",
+      "geographicAlignmentStatus": "沿用既有120度中央经线假设，未提供现场控制点转换参数，定位待校准",
+      "imageId": "S2A_50SQA_20261130_0_L2A",
+      "imageDate": "2026-11-30T02:49:00.832000Z",
+      "imageResolution_m": 10,
+      "imagePixels": [
+        237,
+        474
+      ],
+      "imageSource": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/QA/2026/11/S2A_50SQA_20261130_0_L2A/TCI.tif",
+      "imageAttribution": "Contains modified Copernicus Sentinel data 2026 / Earth Search",
+      "originalSurveyCount": 1919,
+      "originalTINVerticesAndHeightsPreserved": true,
+      "waterGeometryPreserved": true,
+      "verticalScale": 1,
+      "gridSpacing_m": 25,
+      "demTiles": [
+        [
+          3410,
+          1667
+        ],
+        [
+          3409,
+          1667
+        ]
+      ],
+      "demZoom": 12,
+      "demReferenceOffset_m": -0.34175353277868137,
+      "transitionWidth_m": 150,
+      "offsetMeaning": "仅用于与原TIN展示衔接，不是1985/EGM96基准转换",
+      "outerHeightRange_m": [
+        -0.25090755128229514,
+        12.640286456822167
+      ],
+      "seamMaximumError_m": 0.0,
+      "seamVertexCount": 1921,
+      "outerVertices": 15316,
+      "outerTriangles": 28141
+    },
+    {
+      "bridge": "jhy",
+      "boundsLocalEN": [
+        -1140.5152732361457,
+        -4731.451997776516,
+        774.0636628671782,
+        696.0065508862026
+      ],
+      "width_m": 1914.578936103324,
+      "length_m": 5427.458548662718,
+      "origin": {
+        "east": 464054.16475000005,
+        "north": 3537761.0569999996,
+        "verticalDatum": "1985国家高程基准",
+        "units": "m"
+      },
+      "projection": "EPSG:4549 CGCS2000 / 3-degree Gauss-Kruger CM 120E",
+      "geographicAlignmentStatus": "沿用既有120度中央经线假设，未提供现场控制点转换参数，定位待校准",
+      "imageId": "S2A_50SQA_20261130_0_L2A",
+      "imageDate": "2026-11-30T02:49:00.832000Z",
+      "imageResolution_m": 10,
+      "imagePixels": [
+        192,
+        543
+      ],
+      "imageSource": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/50/S/QA/2026/11/S2A_50SQA_20261130_0_L2A/TCI.tif",
+      "imageAttribution": "Contains modified Copernicus Sentinel data 2026 / Earth Search",
+      "originalSurveyCount": 1851,
+      "originalTINVerticesAndHeightsPreserved": true,
+      "waterGeometryPreserved": true,
+      "verticalScale": 1,
+      "gridSpacing_m": 25,
+      "demTiles": [
+        [
+          3409,
+          1663
+        ],
+        [
+          3408,
+          1664
+        ],
+        [
+          3409,
+          1664
+        ],
+        [
+          3408,
+          1663
+        ]
+      ],
+      "demZoom": 12,
+      "demReferenceOffset_m": -0.20858109470523267,
+      "transitionWidth_m": 150,
+      "offsetMeaning": "仅用于与原TIN展示衔接，不是1985/EGM96基准转换",
+      "outerHeightRange_m": [
+        -2.52928145248975,
+        11.746944652149164
+      ],
+      "seamMaximumError_m": 0.0,
+      "seamVertexCount": 1113,
+      "outerVertices": 15407,
+      "outerTriangles": 29112
+    }
+  ],
+  "demSource": "Mapzen/AWS Terrain Tiles; SRTM terrain data courtesy of USGS",
+  "demAttribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "imageryTerms": "https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-2-msi/overview"
+}

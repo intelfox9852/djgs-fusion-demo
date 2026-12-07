@@ -1,6 +1,6 @@
 # 丹金高速多智慧场景融合演示 · Three.js
 
-v1.1.0 将三维底座改为 Three.js r187，优先 WebGPU，提供 WebGL2 兼容路径（URL加 `?webgl=1`）。门户、梁场、工地、建管、顶推、融合中心共用一个 Three.js Scene 和 Renderer。
+v1.2.0 将三维底座改为 Three.js r187，优先 WebGPU，提供 WebGL2 兼容路径（URL加 `?webgl=1`）。门户、梁场、工地、建管、顶推、融合中心共用一个 Three.js Scene 和 Renderer。
 
 沿用原工程坐标和全部建模三角面，不降面。完整保留沥青铺装、调平层、道路标线、横隔梁、梁端与堵头板、护栏、墩台桩基、伸缩缝、支承装置、防震挡块、武进桥头附属及地形水域。可切换实体、原面边界线框、实体叠加线框；数字建管增加“工程原貌”视图。路面与标线沿用原建模配置，其中标线属于演示配置，并非交安专项施工图。
 
@@ -10,4 +10,10 @@ v1.1.0 将三维底座改为 Three.js r187，优先 WebGPU，提供 WebGL2 兼�
 
 演示账号李健，登录页已预填。业务记录存当前浏览器 IndexedDB，不与NAS同步。业务进度、监测、告警及阈值为仿真；模型机位视频不是现场监控。梁场根据提供的四个简化梁片GLB布置；参考顶推钢桁沿用已有80m模型，不代表京杭运河正式上部构造，未改变原两座主桥。地球总览为近似定位，工程查看使用原模型米制局部坐标。
 
-模型、Three.js运行库与地球底图自托管，不需API令牌。使用新版Chrome或Edge；本地运行 `python -m http.server 8777` 后通过HTTP打开。Three.js采用MIT许可证，地球底图取自Natural Earth。完整v1.0.0旧版保留在GitHub Release中。
+模型、Three.js运行库与地球底图自托管，不需API令牌。使用新版Chrome或Edge；本地运行 `python -m http.server 8777` 后通过HTTP打开。Three.js采用MIT许可证，地球底图取自Natural Earth。v1.0.0、v1.1.0旧版保留在GitHub Release中。
+
+## 卫片与高程 v1.2.0
+
+地形图纹理默认改为2026-11-30的10米Sentinel-2真彩色卫片，原范围四周各扩展约500米。武进约2.37×4.73km；京杭运河约1.91×5.43km。桥区原TIN顶点及高程、水域裁剪保持；外围使用公开SRTM/Mapzen DEM，150米过渡带作展示衔接，不冒充高程基准转换。高程比例1:1。位置沿用120度中央经线假设，待现场控制点校准；外围公共DEM和10米卫片不用于施工测量。点击地表可读高程；“卫片全景”查看扩展范围。
+
+来源与生成参数见data/satellite-terrain.json。影像包含经修改的Copernicus Sentinel数据2026；SRTM高程来源USGS，通过AWS Terrain Tiles读取。

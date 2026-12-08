@@ -32,7 +32,7 @@ window.fetch=async(input,options={})=>{
  const u=new URL(typeof input==='string'?input:input.url,location.href);if(u.origin!==location.origin||!u.pathname.startsWith('/api/'))return originalFetch(input,options);
  try{const route=u.pathname.slice(5),method=options.method||input.method||'GET';let data;if(method.toUpperCase()==='POST'){
   const payload=JSON.parse(options.body||'{}');const work=queue.catch(()=>{}).then(()=>mutate(route,payload));queue=work;data=await work;
- }else if(route==='state')data=await load();else if(route==='health')data={service:'djgs-fusion-demo-static',storage:'当前浏览器IndexedDB',version:'v1.5.0'};else throw Error('未知接口');return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}});
+ }else if(route==='state')data=await load();else if(route==='health')data={service:'djgs-fusion-demo-static',storage:'当前浏览器IndexedDB',version:'v1.5.1'};else throw Error('未知接口');return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}});
  }catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json'}});}
 };
 window.djgsStaticStore={load,reset:()=>mutate('reset',{}),databaseName:DB_NAME};

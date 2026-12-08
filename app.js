@@ -1,6 +1,6 @@
-import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.5.0';
-import './static-store.js?v=1.5.0';
-import{SceneManager}from'./scene.js?v=1.5.0';
+import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.5.1';
+import './static-store.js?v=1.5.1';
+import{SceneManager}from'./scene.js?v=1.5.1';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('zh-CN');
 const steps=[['portal','平台门户','以武进特大桥为背景，进入统一三维场景'],['yard','智慧梁场','选择 Y-0231，查看生产工序及双控数据'],['site','智慧工地','选择 DJ-DY2 标，点击梁场存梁区枪机查看公开施工实拍'],['management','数字建管','对比进度，关联梁片、质检与巡检闭环'],['launch','顶推监测','启动顶推，演示一次超限告警'],['fusion','数据融合中心','图形、编码、数据与业务链四个维度贯通']];
 const stageNames=['钢筋绑扎','模板','浇筑','张拉','压浆','养护','存梁','架设'];
@@ -102,7 +102,7 @@ $('homeBrand').onclick=()=>changeModule('portal').catch(error);$('resetView').on
 function clock(){$('clock').textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}clock();setInterval(clock,1000);
 async function main(){
  const remembered=localStorage.getItem('djgs-demo-user');if(remembered)$('userName').value=remembered;
- [project,records,state]=await Promise.all(['data/project.json?v=1.5.0','data/components.json?v=1.5.0','/api/state'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+'加载失败');return r.json()})));byCode=new Map(records.map(r=>[r.code,r]));byAlias=new Map(records.filter(r=>r.alias&&r.asset==='jhy').map(r=>[r.alias,r]));
+ [project,records,state]=await Promise.all(['data/project.json?v=1.5.1','data/components.json?v=1.5.1','/api/state'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+'加载失败');return r.json()})));byCode=new Map(records.map(r=>[r.code,r]));byAlias=new Map(records.filter(r=>r.alias&&r.asset==='jhy').map(r=>[r.alias,r]));
  scene=new SceneManager(project,records,{onPick:code=>selectComponent(code),onDevice:id=>deviceModal(id),onLoading:text=>{$('loading').hidden=!text;if(text)$('loadingText').textContent=text;},onStatus:toast});scene.stageState=state.beams;await scene.init();$('loading').hidden=true;$('loginSubmit').disabled=false;$('loginSubmit').textContent='进入平台';lastEvent=state.events[0]?.id||0;window.demo={scene,project,records,byCode,byAlias,get state(){return state},get module(){return module},monitoring,changeModule,selectComponent,goStep,post,action,get ready(){return scene.ready}};render();
  setInterval(async()=>{try{const next=await fetch('/api/state').then(r=>r.json()),id=next.events[0]?.id||0;state=next;$('connectionStatus').textContent='本机演示状态 / '+state.serverTime.slice(11);if(id!==lastEvent){lastEvent=id;scene.updateState(state);render();}}catch{$('connectionStatus').textContent='数据连接暂时中断';}},3000);
 }

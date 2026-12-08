@@ -1,10 +1,10 @@
-import {loadContextTerrain,createYardBackdrop} from './context-terrain.js?v=1.5.0';
-import {deviceIcon,deviceTexture,DEVICE_NAMES} from './device-icons.js?v=1.5.0';
+import {loadContextTerrain,createYardBackdrop} from './context-terrain.js?v=1.5.1';
+import {deviceIcon,deviceTexture,DEVICE_NAMES} from './device-icons.js?v=1.5.1';
 import * as T from 'three/webgpu';
 import {OrbitControls} from './vendor/three/OrbitControls.js';
 import {GLTFLoader} from './vendor/three/loaders/GLTFLoader.js';
-import {createWaterMaterial,createWaterReflection} from './three-water.mjs?v=1.5.0';
-import {loadImageryMaterial} from './imagery.js?v=1.5.0';
+import {createWaterMaterial,createWaterReflection} from './three-water.mjs?v=1.5.1';
+import {loadImageryMaterial} from './imagery.js?v=1.5.1';
 
 const BRIDGES=['wj','jhy','jqh','xhx'];
 const YARD='#b5c9d2',vector=p=>new T.Vector3(...p);
@@ -28,7 +28,7 @@ export class SceneManager {
  async loadBridge(bid){
   if(this.models[bid]?.ready)return this.models[bid];if(this.promises[bid])return this.promises[bid];
   return this.promises[bid]=this.busy('正在载入完整细节：'+this.project.assets[bid].name,async()=>{
-   const [glb,terrain,satellite,highres,rivers]=await Promise.all([this.readGLB('models/'+bid+'-full.glb.gz?v=1.5.0'),this.readGLB('models/'+bid+'-river-terrain.glb?v=1.5.0'),fetch('data/satellite-terrain.json?v=1.5.0').then(r=>{if(!r.ok)throw Error('卫片地形元数据加载失败');return r.json();}),fetch('data/highres-imagery.json?v=1.5.0').then(r=>r.json()),fetch('data/river-surfaces.json?v=1.5.0').then(r=>r.json())]);this.satelliteMetadata=satellite;this.highresMetadata=highres;this.riverMetadata=rivers;const root=glb.scene;root.name=bid+' full-detail engineering model';let mesh,wire;root.traverse(o=>{if(o.isMesh)mesh=o;if(o.isLineSegments)wire=o;});if(!mesh||!wire)throw Error('完整模型缺少实体或原面边界');
+   const [glb,terrain,satellite,highres,rivers]=await Promise.all([this.readGLB('models/'+bid+'-full.glb.gz?v=1.5.1'),this.readGLB('models/'+bid+'-river-terrain.glb?v=1.5.1'),fetch('data/satellite-terrain.json?v=1.5.1').then(r=>{if(!r.ok)throw Error('卫片地形元数据加载失败');return r.json();}),fetch('data/highres-imagery.json?v=1.5.1').then(r=>r.json()),fetch('data/river-surfaces.json?v=1.5.1').then(r=>r.json())]);this.satelliteMetadata=satellite;this.highresMetadata=highres;this.riverMetadata=rivers;const root=glb.scene;root.name=bid+' full-detail engineering model';let mesh,wire;root.traverse(o=>{if(o.isMesh)mesh=o;if(o.isLineSegments)wire=o;});if(!mesh||!wire)throw Error('完整模型缺少实体或原面边界');
    const geometry=mesh.geometry,attribute=geometry.getAttribute('_feature_id_0');if(!attribute)throw Error('模型缺少构件编码属性');const rows=this.records.filter(r=>r.asset===bid);const m={root,mesh,wire,geometry,fullIndex:geometry.index.array.slice(),edgeIndex:wire.geometry.index.array.slice(),baseColors:geometry.attributes.color.array.slice(),rows,ready:false};mesh.userData.asset=bid;this.pickables.push(mesh);mesh.material.vertexColors=true;mesh.material.side=T.DoubleSide;mesh.material.roughness=.88;mesh.material.metalness=0;wire.material=new T.LineBasicMaterial({color:'#294653',transparent:true,opacity:.34,depthWrite:false});wire.renderOrder=1;wire.raycast=()=>{};
    const ghostGeometry=geometry.clone();ghostGeometry.setAttribute('color',geometry.attributes.color);m.ghost=new T.Mesh(ghostGeometry,new T.MeshStandardMaterial({color:0xa7c4dd,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide,roughness:.9}));m.ghost.userData.asset=bid;root.add(m.ghost);this.pickables.push(m.ghost);this.models[bid]=m;this.models[bid+'-terrain']={root:terrain.scene,ready:false};
    m.features={featuresLength:rows.length,getFeature:id=>{const r=rows[id];return r?{getProperty:key=>key==='done'?this.componentDone(r):r[key],setProperty:(key,value)=>r[key]=value,record:r}:null;}};

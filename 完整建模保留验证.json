@@ -6,13 +6,13 @@
       "asset": "wj",
       "features": 8431,
       "sourceParts": 28896,
-      "triangles": 1548110,
-      "sourceTriangles": 1548110,
-      "faceEdges": 1394530,
+      "triangles": 1548108,
+      "sourceTriangles": 1548108,
+      "faceEdges": 1394526,
       "allSourceTrianglesPreserved": true,
       "originalFaceEdgesPreserved": true,
-      "bytes": 86661840,
-      "gzipBytes": 21375090,
+      "bytes": 86661536,
+      "gzipBytes": 21324542,
       "categories": {
         "箱梁": 920,
         "铺装": 186,
@@ -49,8 +49,7 @@
         "支座调平层": 900,
         "防震挡块": 368,
         "挡块缓冲垫": 688
-      },
-      "originalSourceUnchanged": true
+      }
     },
     {
       "asset": "jhy",

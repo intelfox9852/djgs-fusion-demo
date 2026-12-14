@@ -1,0 +1,45 @@
+{
+  "sourceFile": "连宿二期梁场_完整场景.glb",
+  "sourceBytes": 234584464,
+  "sourceSHA256": "393f3aba4b6a0d677fa6700a84edc18bd0ea0536c13fee17eb9450c70b780f7b",
+  "compression": "gzip-parts",
+  "gzipBytes": 84593334,
+  "uncompressedDisplayBytes": 203905724,
+  "binaryBytes": 202758944,
+  "binarySHA256": "b5025a12357a7b736fdc63efc5a22ab73f6463dca7100748087b45aa12f69322",
+  "nodes": 1267,
+  "meshes": 933,
+  "materials": 356,
+  "images": 139,
+  "geometryAndTexturesUnmodified": true,
+  "editorExtrasRemoved": true,
+  "note": "保留GLB全部标准节点、变换、网格、材质、纹理及二进制数据；移除不影响渲染的编辑器extras与外部服务配置。原始文件未修改。",
+  "displayFiles": [
+    "models/yard-complete-0.bin",
+    "models/yard-complete-1.bin",
+    "models/yard-complete-2.bin",
+    "models/yard-complete-3.bin"
+  ],
+  "parts": [
+    {
+      "file": "models/yard-complete-0.bin",
+      "bytes": 23068672,
+      "sha256": "dc66752eaf3e1cde0c0381066cf8e7a5a3e62b1c285518063deb3ac14eaf0b90"
+    },
+    {
+      "file": "models/yard-complete-1.bin",
+      "bytes": 23068672,
+      "sha256": "ee5670042747c66feb3aae66b1d1be5af2ddb937c83700ffd80a891bd4a02936"
+    },
+    {
+      "file": "models/yard-complete-2.bin",
+      "bytes": 23068672,
+      "sha256": "0abbf0856b43ce90e1fd3f1bdbc751f8f1ecec3c106b8089929040744c63e9c2"
+    },
+    {
+      "file": "models/yard-complete-3.bin",
+      "bytes": 15387318,
+      "sha256": "3d5cb1a6c4390adebf363a8e538ca0ce0b34ce3835b19fb42af10b25fc2e3224"
+    }
+  ]
+}

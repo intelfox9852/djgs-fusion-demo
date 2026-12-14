@@ -1,4 +1,4 @@
-import {regionalResources,regionalColor} from './context-terrain.js?v=1.5.2';
+import {regionalResources,regionalColor} from './context-terrain.js?v=1.6.0';
 import * as T from 'three/webgpu';
 import {uv,texture,vec2,vec3,float,mix,smoothstep} from 'three/tsl';
 

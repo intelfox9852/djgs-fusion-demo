@@ -2,9 +2,9 @@ import * as T from 'three/webgpu';
 import {texture,vec2,vec3,float,uv} from 'three/tsl';
 let resourcesPromise;
 export async function regionalResources(){
- return resourcesPromise||=fetch('data/context-terrain.json?v=1.5.2').then(r=>{if(!r.ok)throw Error('区域背景元数据加载失败');return r.json();}).then(async metadata=>{
+ return resourcesPromise||=fetch('data/context-terrain.json?v=1.6.0').then(r=>{if(!r.ok)throw Error('区域背景元数据加载失败');return r.json();}).then(async metadata=>{
   const pieces=metadata.imagePieces||[{image:metadata.image,v0:0,v1:1,textureV0:0,textureV1:1}];
-  const maps=await Promise.all(pieces.map(p=>new T.TextureLoader().loadAsync(p.image+'?v=1.5.2').then(t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;})));
+  const maps=await Promise.all(pieces.map(p=>new T.TextureLoader().loadAsync(p.image+'?v=1.6.0').then(t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;})));
   return {metadata,maps,pieces};
  });
 }
@@ -24,7 +24,7 @@ export async function createYardBackdrop(origin){
  const mesh=new T.Mesh(g,regionalMaterial(uv(),resources));mesh.name='梁场示意布置区域背景';mesh.userData.displayReference=true;return mesh;
 }
 export async function loadContextTerrain(bid){
- const resources=await regionalResources(),response=await fetch(`models/${bid}-context.json.gz?v=1.5.2`);if(!response.ok)throw Error('区域背景模型加载失败');
+ const resources=await regionalResources(),response=await fetch(`models/${bid}-context.json.gz?v=1.6.0`);if(!response.ok)throw Error('区域背景模型加载失败');
  const d=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json(),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.positions.flat(),3));g.setAttribute('uv',new T.Float32BufferAttribute(d.uv.flat(),2));g.setIndex(d.indices);g.computeBoundingSphere();
  const mesh=new T.Mesh(g,regionalMaterial(uv(),resources));mesh.name=bid+' regional level-14 terrain';mesh.userData.contextTerrain={bid,kind:'外围低精度DEM / 500m衔接带'};mesh.userData.contextMetadata=resources.metadata.models.find(m=>m.bridge===bid);return mesh;
 }

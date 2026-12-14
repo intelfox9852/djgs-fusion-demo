@@ -1,5 +1,5 @@
 {
-  "version": "v1.5.2",
+  "version": "v1.6.0",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -17,12 +17,16 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "app.js": {
-      "bytes": 43117,
-      "sha256": "0ad8e3295d41dd04e50198e969fa3a5bafa48afda1cf90374092de6e0f4df183"
+      "bytes": 46642,
+      "sha256": "f34220bf6d11f0980746eb2f470f4cf9de919709b50382ef7fe6bed62bb4a525"
+    },
+    "complete-yard.js": {
+      "bytes": 4161,
+      "sha256": "ff859968148321f529dc009b9785f94db5bc0b0b9908f259bdb7ac2a9f84b7bd"
     },
     "context-terrain.js": {
-      "bytes": 2839,
-      "sha256": "ea208747763c6b6c7dfa42635c64b911020dd723e47a71986d4ca63b9fefdf1b"
+      "bytes": 2868,
+      "sha256": "c0999beef77c4245549108c57362b32242de376a422163a2d87a5cc40043072e"
     },
     "device-icons.js": {
       "bytes": 1453,
@@ -30,31 +34,43 @@
     },
     "imagery.js": {
       "bytes": 1825,
-      "sha256": "a92b507ed5abf4dfd18135552faf51adaee82a37dfa80ab1b603a8b80b475813"
+      "sha256": "c922245dc543dcd2a150b1db9e7f34692fbd1f71614adbb0c9bebd4e3b9023d9"
     },
     "index.html": {
-      "bytes": 5111,
-      "sha256": "70587ad18c1dd971c1ce393b5623648e4db7ce870846602539118919cee78404"
+      "bytes": 5171,
+      "sha256": "0146ff4ed4354135f49e8ec0059d34b321d14c11c806f1b0f47edd9e843b5538"
+    },
+    "launch-guide.js": {
+      "bytes": 3022,
+      "sha256": "f707e09d42f282406cbdf0f2eee897b4c3020a967889cdd522120426e995d8de"
+    },
+    "management-experience.js": {
+      "bytes": 4233,
+      "sha256": "1d59d9294210cda3572c358b6f23ff2c47f6848720023ded08082d1cd52cc8e6"
+    },
+    "platform-revision.css": {
+      "bytes": 2520,
+      "sha256": "0466881778ae06c093b3f41c0ba9217dca50cb2037609186ca06c699b6223396"
     },
     "README.md": {
-      "bytes": 7640,
-      "sha256": "8e4f546a1af9d14a5c3cf1b852c49149a360a7e54c533583f08fe44a59ef2f9a"
+      "bytes": 9067,
+      "sha256": "49f74740a85c060f3880822e080fcd380c1a135785e6f2ea141a78abdfbab745"
     },
     "scene.js": {
-      "bytes": 27750,
-      "sha256": "2e381a927b1c47fe2fd6b136504f1beb4652b4517d356d0b4bd44fd799410feb"
+      "bytes": 28282,
+      "sha256": "7707d3b738b8565a0c5e2cb4ced5f8a331567eb29d394d203c2fd0f3d2961e62"
     },
     "site-experience.css": {
       "bytes": 6356,
       "sha256": "deb0df126c1cd9932b4ec581f44b14231f717b15ab80afe5e94cade5f8505e82"
     },
     "site-experience.js": {
-      "bytes": 17725,
-      "sha256": "83eea314cef842d74ffa6fbc969703db59559e6ba6dfcd5c8fd13f8283ba7fdf"
+      "bytes": 17737,
+      "sha256": "a4975c79085a7f2376281cecc8ef0777eb4cbed2779404a71d779851e75754ea"
     },
     "static-store.js": {
-      "bytes": 6167,
-      "sha256": "78466292204463da82de90723b7d00bea5ca62928b02f422a7b4b7e6802b785b"
+      "bytes": 6421,
+      "sha256": "a863b9cbb8436a9870b3c2e5b2cbd9814b57c25bef6cbd9c726f6563294c6a91"
     },
     "style.css": {
       "bytes": 24261,
@@ -110,7 +126,7 @@
     },
     "data/project.json": {
       "bytes": 6397,
-      "sha256": "212841d826e882fb626d02a60cadf067fdeb16e56e29a93665135368a0bf022b"
+      "sha256": "e3a12dbdf4859cbfe0c4deeb4d119a352e37e342921c2983e59eb766896c57de"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,
@@ -135,6 +151,10 @@
     "data/wj-axis-correction.json": {
       "bytes": 1617,
       "sha256": "6af1e7b49f0798b0aaaad1df285e4c674d3db132df6d55bc59f69c9061a58ce1"
+    },
+    "data/yard-complete.json": {
+      "bytes": 1591,
+      "sha256": "4f0b422f3cec71704db239767585f007749028145a2efc9ce05bcd553f9009a8"
     },
     "models/jhy-context.json.gz": {
       "bytes": 1128803,
@@ -220,17 +240,21 @@
       "bytes": 392620,
       "sha256": "179d60ca242677acb3240e45518fb3a3dce7e5b368911ccca7bd7847e06da1af"
     },
-    "models/bound/DJGS-DJ-DY2-JHY-BL-00001.glb": {
-      "bytes": 10992,
-      "sha256": "34636be556584553a508b6a410b34a9d6b96b013dca5350963d4328102720b56"
+    "models/yard-complete-0.bin": {
+      "bytes": 23068672,
+      "sha256": "dc66752eaf3e1cde0c0381066cf8e7a5a3e62b1c285518063deb3ac14eaf0b90"
     },
-    "models/bound/DJGS-DJ-DY2-JHY-BL-00011.glb": {
-      "bytes": 10948,
-      "sha256": "cadbcd86e15110f1fdd3ee65fd8def0b4f8a4c329e50689abf8be0d4c5817553"
+    "models/yard-complete-1.bin": {
+      "bytes": 23068672,
+      "sha256": "ee5670042747c66feb3aae66b1d1be5af2ddb937c83700ffd80a891bd4a02936"
     },
-    "models/bound/DJGS-DJ-DY2-JHY-BL-00021.glb": {
-      "bytes": 10948,
-      "sha256": "919ab1f1b85a243126a759e852f7bfe5c21a3ca3181a50502a4709d72144daf9"
+    "models/yard-complete-2.bin": {
+      "bytes": 23068672,
+      "sha256": "0abbf0856b43ce90e1fd3f1bdbc751f8f1ecec3c106b8089929040744c63e9c2"
+    },
+    "models/yard-complete-3.bin": {
+      "bytes": 15387318,
+      "sha256": "3d5cb1a6c4390adebf363a8e538ca0ce0b34ce3835b19fb42af10b25fc2e3224"
     },
     "textures/earth-east.jpg": {
       "bytes": 14055,
@@ -487,6 +511,18 @@
     "vendor/hls.min.js": {
       "bytes": 541012,
       "sha256": "7c47cd97d7a6e7b98d9623dd8ed9a6d45af4be4085e0c2001cd7175c2b4cfb07"
+    },
+    "models/bound/DJGS-DJ-DY2-JHY-BL-00001.glb": {
+      "bytes": 10992,
+      "sha256": "34636be556584553a508b6a410b34a9d6b96b013dca5350963d4328102720b56"
+    },
+    "models/bound/DJGS-DJ-DY2-JHY-BL-00011.glb": {
+      "bytes": 10948,
+      "sha256": "cadbcd86e15110f1fdd3ee65fd8def0b4f8a4c329e50689abf8be0d4c5817553"
+    },
+    "models/bound/DJGS-DJ-DY2-JHY-BL-00021.glb": {
+      "bytes": 10948,
+      "sha256": "919ab1f1b85a243126a759e852f7bfe5c21a3ca3181a50502a4709d72144daf9"
     },
     "vendor/three/LICENSE": {
       "bytes": 1081,

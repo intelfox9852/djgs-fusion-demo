@@ -1,5 +1,5 @@
 {
-  "version": "v1.5.1",
+  "version": "v1.5.2",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -18,31 +18,31 @@
     },
     "app.js": {
       "bytes": 43117,
-      "sha256": "58b35464526d02cfbf43b42563f7d0c146f3f89c55346d4751808c742c2a3732"
+      "sha256": "0ad8e3295d41dd04e50198e969fa3a5bafa48afda1cf90374092de6e0f4df183"
     },
     "context-terrain.js": {
-      "bytes": 2444,
-      "sha256": "aae0e8d7dbe41eaa8cd38eb9ba15b1cea7aaf003cb13f6c200c66fd7fa791c0f"
+      "bytes": 2839,
+      "sha256": "ea208747763c6b6c7dfa42635c64b911020dd723e47a71986d4ca63b9fefdf1b"
     },
     "device-icons.js": {
       "bytes": 1453,
       "sha256": "2612a17a50348dfaed310b81834197d912f15967aab5e2e1de2248e904b169af"
     },
     "imagery.js": {
-      "bytes": 1785,
-      "sha256": "5df640da6e070b511d4a35bc94456e5f6cf02498d7d2eec14ed0d65040e71cd6"
+      "bytes": 1825,
+      "sha256": "a92b507ed5abf4dfd18135552faf51adaee82a37dfa80ab1b603a8b80b475813"
     },
     "index.html": {
       "bytes": 5111,
-      "sha256": "f4c952ee4d5963dbd9d24529ea4bd174cc685b09705fa839b5a5cfb1913d09eb"
+      "sha256": "70587ad18c1dd971c1ce393b5623648e4db7ce870846602539118919cee78404"
     },
     "README.md": {
-      "bytes": 7227,
-      "sha256": "766cf1980d4437d10adde31eaa65a53edaf58efe94a97f304fc8f281ac7ba546"
+      "bytes": 7640,
+      "sha256": "8e4f546a1af9d14a5c3cf1b852c49149a360a7e54c533583f08fe44a59ef2f9a"
     },
     "scene.js": {
-      "bytes": 27744,
-      "sha256": "eace08116d9228a56de8a5c624d9e662cf0aaca6038ae8f2dd86e369d1c154ab"
+      "bytes": 27750,
+      "sha256": "2e381a927b1c47fe2fd6b136504f1beb4652b4517d356d0b4bd44fd799410feb"
     },
     "site-experience.css": {
       "bytes": 6356,
@@ -54,7 +54,7 @@
     },
     "static-store.js": {
       "bytes": 6167,
-      "sha256": "d21b5ec5c6f44c0f95b19a4cd933b59ca89fdb662fd310ac4ea329f73a59d5fc"
+      "sha256": "78466292204463da82de90723b7d00bea5ca62928b02f422a7b4b7e6802b785b"
     },
     "style.css": {
       "bytes": 24261,
@@ -81,8 +81,8 @@
       "sha256": "0edaf8bd630e7615c9f10558e0d710fe93fba2c91965da0f63846c55030afe90"
     },
     "data/context-terrain.json": {
-      "bytes": 4364,
-      "sha256": "5294eafcec405c3ce8fff4467bce859ce9f31208f7d76f986f9fe4531cd6f746"
+      "bytes": 5834,
+      "sha256": "c4c4cd075bb37b40b9071b2d69e9ef621e74602d5a44612ff87bcb5bd0913e9a"
     },
     "data/crossing-roads.json": {
       "bytes": 191317,
@@ -110,7 +110,7 @@
     },
     "data/project.json": {
       "bytes": 6397,
-      "sha256": "fd5c7ee91b36cc606e694a75efda7f2116fcea8ea00800d30771d32e1bc1ae19"
+      "sha256": "212841d826e882fb626d02a60cadf067fdeb16e56e29a93665135368a0bf022b"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,
@@ -391,6 +391,14 @@
     "textures/region-context.jpg": {
       "bytes": 3428679,
       "sha256": "8728b217319b9bd16b0c28beaec0928b7ce2d638cd9544a49cde8c482db8b7de"
+    },
+    "textures/region-context14-0.jpg": {
+      "bytes": 16139602,
+      "sha256": "3c318e062628bf69cdbc07cb1afc0eb945425b47e8a1811f1c25d5c218aceb31"
+    },
+    "textures/region-context14-1.jpg": {
+      "bytes": 18077534,
+      "sha256": "e83454867041266fc3d9d34e4017e06330e3ef11e4aeae0e367d9b034d0921f3"
     },
     "textures/wj-ai2x-0.jpg": {
       "bytes": 6399813,

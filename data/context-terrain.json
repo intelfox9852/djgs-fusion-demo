@@ -1,5 +1,5 @@
 {
-  "version": "v1.5.0",
+  "version": "v1.5.2",
   "image": "textures/region-context.jpg",
   "boundsEN": [
     431870.93894481554,
@@ -7,10 +7,10 @@
     503634.8507644318,
     3572974.0927041145
   ],
-  "imageLevel": 12,
+  "imageLevel": 14,
   "sourceService": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
-  "sourceName": "天地图·江苏2021历史影像 · 低精度区域背景",
-  "sourceGridDegrees": 0.0003433227603104438,
+  "sourceName": "天地图·江苏2021历史影像 · 外围14级",
+  "sourceGridDegrees": 8.583069007761132e-05,
   "dem": "USGS SRTM / AWS Terrain Tiles",
   "projection": "EPSG:4549，沿用现有定位假设，非施工测量成果",
   "models": [
@@ -234,5 +234,61 @@
       ],
       "transition_m": 500
     }
-  ]
+  ],
+  "previousImageLevel": 12,
+  "previousSourceGridDegrees": 0.0003433227603104438,
+  "sourceLinearDetailFactor": 4,
+  "sourcePixelAreaFactor": 16,
+  "outputGrid_m": 10,
+  "pixels": [
+    7177,
+    9697
+  ],
+  "imagePieces": [
+    {
+      "image": "textures/region-context14-0.jpg",
+      "v0": 0.0,
+      "v1": 0.4999484376611323,
+      "textureV0": 0.0,
+      "textureV1": 0.500154687016603,
+      "pixels": [
+        7177,
+        4850
+      ],
+      "sourceRowRange": [
+        0,
+        4850
+      ],
+      "bytes": 16139602,
+      "sha256": "3c318e062628bf69cdbc07cb1afc0eb945425b47e8a1811f1c25d5c218aceb31"
+    },
+    {
+      "image": "textures/region-context14-1.jpg",
+      "v0": 0.4999484376611323,
+      "v1": 1.0,
+      "textureV0": 0.4997421883056615,
+      "textureV1": 1.0,
+      "pixels": [
+        7177,
+        4851
+      ],
+      "sourceRowRange": [
+        4846,
+        9697
+      ],
+      "bytes": 18077534,
+      "sha256": "e83454867041266fc3d9d34e4017e06330e3ef11e4aeae0e367d9b034d0921f3"
+    }
+  ],
+  "sourceTiles": 1476,
+  "geographicSourceBounds": [
+    119.2768183639835,
+    31.404206170675124,
+    120.03858481202712,
+    32.28065521511214
+  ],
+  "gpuTextureLimitUsed": 8192,
+  "maximumRegionalTexturesPerMaterial": 2,
+  "meaning": "重新读取14级瓦片，非旧图插值放大；10m为输出格网，不代表传感器GSD或测量精度",
+  "preparedAt": "2026-12-14T08:03:01.705222+00:00"
 }

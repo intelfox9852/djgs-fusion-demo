@@ -1,12 +1,21 @@
 import * as T from 'three/webgpu';
 import {texture,vec2,vec3,float,uv} from 'three/tsl';
 let resourcesPromise;
+// A dropped tile should not require reloading other modules.
+export async function loadTile(loader,url){
+ try{return await loader.loadAsync(url);}
+ catch{
+  await new Promise(r=>setTimeout(r,850));
+  try{return await loader.loadAsync(url);}
+  catch{throw Error('影像资源加载失败');}
+ }
+}
 export async function regionalResources(){
  return resourcesPromise||=fetch('data/context-terrain.json?v=1.6.0').then(r=>{if(!r.ok)throw Error('区域背景元数据加载失败');return r.json();}).then(async metadata=>{
   const pieces=metadata.imagePieces||[{image:metadata.image,v0:0,v1:1,textureV0:0,textureV1:1}];
-  const maps=await Promise.all(pieces.map(p=>new T.TextureLoader().loadAsync(p.image+'?v=1.6.0').then(t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;})));
+  const maps=await Promise.all(pieces.map(p=>loadTile(new T.TextureLoader(),p.image+'?v=1.6.0').then(t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;})));
   return {metadata,maps,pieces};
- });
+ }).catch(e=>{resourcesPromise=null;throw e;});
 }
 export function regionalColor(coords,resources){
  let rgb=vec3(0);const v=coords.y.clamp(0,1);

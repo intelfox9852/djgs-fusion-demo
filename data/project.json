@@ -1,7 +1,6 @@
 {
-  "title": "丹金高速多智慧场景融合应用部分功能演示系统",
-  "revision": "demo-flow-v1",
-  "sourceDocument": "用户提供的演示流程",
+  "title": "丹金高速多智慧场景融合应用系统",
+  "revision": "platform-1.6.1",
   "assets": {
     "wj": {
       "bytes": 42766656,
@@ -76,7 +75,7 @@
           19.337505340576172
         ]
       ],
-      "referenceStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型"
+      "referenceStatus": "80m钢桁梁，按照片配置导梁"
     },
     "jqh": {
       "name": "九曲河特大桥",
@@ -210,18 +209,18 @@
     "DJ-WJ1"
   ],
   "codeRule": "项目—标段—分部分项—构件；DJGS / DJ-DY2 / JHY-BL / 00001",
-  "dataMode": "演示仿真数据",
+  "dataMode": "本地业务台账",
   "yardName": "中交一公局港发（江苏）建筑科技有限公司",
   "yardAddress": "镇江新区大路镇滨江大道868号",
-  "yardLocationStatus": "演示定位，待现场控制点校准",
-  "launchGeometryStatus": "原80m钢桁复用为流程演示，不修改九曲河和新鹤溪河原模型",
+  "yardLocationStatus": "场区模型坐标",
+  "launchGeometryStatus": "80m钢桁梁，按照片配置导梁",
   "statistics": {
     "codedComponents": 30543,
     "yardInstances": 24,
     "installedSpans": 2,
     "installedBeams": 20
   },
-  "edition": "Three.js WebGPU v1.6.0",
+  "edition": "Three.js WebGPU v1.6.1",
   "storage": "浏览器IndexedDB，各浏览器独立，不与NAS同步",
   "renderer": "Three.js r187; WebGPU with WebGL2 fallback"
 }

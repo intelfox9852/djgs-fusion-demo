@@ -2,7 +2,15 @@ import * as T from 'three/webgpu';
 
 export async function loadCompleteYard(scene){
  const metadata=await fetch('data/yard-complete.json?v=1.6.0').then(r=>{if(!r.ok)throw Error('完整梁场元数据加载失败');return r.json();});
- const parts=await Promise.all(metadata.displayFiles.map(file=>fetch(file+'?v=1.6.0').then(r=>{if(!r.ok)throw Error('完整梁场分块加载失败');return r.arrayBuffer();})));
+ const parts=await Promise.all(metadata.displayFiles.map(async file=>{
+  for(let i=0;i<2;i++){
+   try{
+    const r=await fetch(file+'?v=1.6.0');
+    if(!r.ok)throw Error('梁场资源加载失败');
+    return await r.arrayBuffer();
+   }catch(e){if(i)throw e;await new Promise(r=>setTimeout(r,850));}
+  }
+ }));
  const data=await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const glb=await scene.loader.parseAsync(data,new URL('.',location.href).href);
  const root=glb.scene;root.name='连宿二期梁场完整场景';root.userData.completeYard=metadata;scene.scene.add(root);scene.yardGroup=root;scene.completeYardMetadata=metadata;
@@ -16,7 +24,7 @@ export async function loadCompleteYard(scene){
   const source=sources[i],record=scene.byCode.get(code),box=new T.Box3().setFromObject(source),center=box.getCenter(new T.Vector3()).toArray(),size=box.getSize(new T.Vector3()).toArray();
   source.traverse(o=>{if(!o.isMesh)return;const mats=(Array.isArray(o.material)?o.material:[o.material]).map(m=>m.clone());o.material=Array.isArray(o.material)?mats:mats[0];o.userData.yardMaterialState=mats.map(m=>({color:m.color?.clone(),emissive:m.emissive?.clone()}));o.userData.code=code;});
   source.userData.code=code;scene.yardModels.push({root:source,code,center,size,ready:true,sourceName:source.name,focusHeading:source.name.startsWith('xiangliang')?4.71:.15,focusPitch:source.name.startsWith('xiangliang')?-.12:-.55});
-  binding.push({code,alias:record.alias,sourceName:source.name,center,size,mode:'演示台账关联；非原场景实际生产编号'});
+  binding.push({code,alias:record.alias,sourceName:source.name,center,size,mode:'台账关联编码'});
   if(record.alias==='Y-0231')scene.label(root,[center[0],box.max.y+5,center[2]],'Y-0231 / 存梁待架','#80f3df',code);
  });
  scene.yardBinding=binding;scene.yardFocus={center:[44,4,-144],range:850,heading:.12,pitch:-.48};scene.yardCamera={center:[-88,5,-190],range:190,heading:1.2,pitch:-.43};

@@ -1,5 +1,5 @@
 {
-  "version": "v1.6.0",
+  "version": "v1.6.1",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -17,60 +17,64 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "app.js": {
-      "bytes": 46642,
-      "sha256": "f34220bf6d11f0980746eb2f470f4cf9de919709b50382ef7fe6bed62bb4a525"
+      "bytes": 46297,
+      "sha256": "57cb065edfc74407a76aae991ce28ce170524563eb99c16fc2eefabea11266d8"
     },
     "complete-yard.js": {
-      "bytes": 4161,
-      "sha256": "ff859968148321f529dc009b9785f94db5bc0b0b9908f259bdb7ac2a9f84b7bd"
+      "bytes": 4268,
+      "sha256": "e5b59978aa2ab8723b335c77b5fad26a5e1a8d67a6aa4307891bc1665c97d169"
     },
     "context-terrain.js": {
-      "bytes": 2868,
-      "sha256": "c0999beef77c4245549108c57362b32242de376a422163a2d87a5cc40043072e"
+      "bytes": 3216,
+      "sha256": "81a999e31a5eb6726f6627bf558255cbcba84b3ab87d9a0bbcf2e034c8f49a19"
     },
     "device-icons.js": {
       "bytes": 1453,
       "sha256": "2612a17a50348dfaed310b81834197d912f15967aab5e2e1de2248e904b169af"
     },
     "imagery.js": {
-      "bytes": 1825,
-      "sha256": "c922245dc543dcd2a150b1db9e7f34692fbd1f71614adbb0c9bebd4e3b9023d9"
+      "bytes": 1833,
+      "sha256": "570b1cd93a1d8bc0d5acce5df2ee4e71f7a771a1ab38ae718d1bf35a6acb513b"
     },
     "index.html": {
-      "bytes": 5171,
-      "sha256": "0146ff4ed4354135f49e8ec0059d34b321d14c11c806f1b0f47edd9e843b5538"
+      "bytes": 7904,
+      "sha256": "127b3d24db1a59b847797c7068d933078be9fa16005a93e0cc9f8588c4571aca"
     },
     "launch-guide.js": {
       "bytes": 3022,
       "sha256": "f707e09d42f282406cbdf0f2eee897b4c3020a967889cdd522120426e995d8de"
     },
     "management-experience.js": {
-      "bytes": 4233,
-      "sha256": "1d59d9294210cda3572c358b6f23ff2c47f6848720023ded08082d1cd52cc8e6"
+      "bytes": 4276,
+      "sha256": "112efb763c61035fea1e7e4c8fc205def5df98a5f6294cc790bfbeae3c56d60e"
     },
     "platform-revision.css": {
       "bytes": 2520,
       "sha256": "0466881778ae06c093b3f41c0ba9217dca50cb2037609186ca06c699b6223396"
     },
+    "platform-shell.css": {
+      "bytes": 6457,
+      "sha256": "74ff646d817c9feae192038b926823cc58aba04219035eaeeca96a5b7f5cba33"
+    },
     "README.md": {
-      "bytes": 9067,
-      "sha256": "49f74740a85c060f3880822e080fcd380c1a135785e6f2ea141a78abdfbab745"
+      "bytes": 9412,
+      "sha256": "a894bc45dd4365afb94906114b48532d39d8451bce1175445a464c68cc276e7d"
     },
     "scene.js": {
-      "bytes": 28282,
-      "sha256": "7707d3b738b8565a0c5e2cb4ced5f8a331567eb29d394d203c2fd0f3d2961e62"
+      "bytes": 28261,
+      "sha256": "b6e9b6163163b164e5b25602e207039810e6fdd45c02b51dac86ecd2c01b3933"
     },
     "site-experience.css": {
       "bytes": 6356,
       "sha256": "deb0df126c1cd9932b4ec581f44b14231f717b15ab80afe5e94cade5f8505e82"
     },
     "site-experience.js": {
-      "bytes": 17737,
-      "sha256": "a4975c79085a7f2376281cecc8ef0777eb4cbed2779404a71d779851e75754ea"
+      "bytes": 17433,
+      "sha256": "e1de7e3549de67738079188a6d70e77cbe84d4766bd6e71c9f1c691ca8bd177f"
     },
     "static-store.js": {
-      "bytes": 6421,
-      "sha256": "a863b9cbb8436a9870b3c2e5b2cbd9814b57c25bef6cbd9c726f6563294c6a91"
+      "bytes": 6342,
+      "sha256": "86003582cb82077b46f3c91649952d3e27b95d6be64114d6ed87c5ba89528a0e"
     },
     "style.css": {
       "bytes": 24261,
@@ -96,6 +100,10 @@
       "bytes": 37055404,
       "sha256": "0edaf8bd630e7615c9f10558e0d710fe93fba2c91965da0f63846c55030afe90"
     },
+    "data/components.json.gz": {
+      "bytes": 3564136,
+      "sha256": "a46043722cef1cdd40f4469b87c7825379f745c68c8a81bcfd84541bc523de17"
+    },
     "data/context-terrain.json": {
       "bytes": 5834,
       "sha256": "c4c4cd075bb37b40b9071b2d69e9ef621e74602d5a44612ff87bcb5bd0913e9a"
@@ -112,6 +120,10 @@
       "bytes": 1639650,
       "sha256": "6f9a66327232dd2805cadef161669998c332c3dfedbe2026337bf8d367ead294"
     },
+    "data/initial-state.json.gz": {
+      "bytes": 22476,
+      "sha256": "7f5dd8c5bcc86923b301583be65d034a76245c3af8dad3e78e5a2f395da5533a"
+    },
     "data/jhy-main120.json": {
       "bytes": 4224,
       "sha256": "f5d0308af31b86ac4b473b214d448faa69a5e0ee4e2df5fc943eb734730ea985"
@@ -125,8 +137,8 @@
       "sha256": "f1b42d6e60e699ba70ea4e8892ac949fd524c003f0049a578bbd189c8c7ab6af"
     },
     "data/project.json": {
-      "bytes": 6397,
-      "sha256": "e3a12dbdf4859cbfe0c4deeb4d119a352e37e342921c2983e59eb766896c57de"
+      "bytes": 6224,
+      "sha256": "de0f6db53df875899633dcb038126411249f4f3e1f0e3b7938802c22af59a81c"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,
@@ -151,6 +163,10 @@
     "data/wj-axis-correction.json": {
       "bytes": 1617,
       "sha256": "6af1e7b49f0798b0aaaad1df285e4c674d3db132df6d55bc59f69c9061a58ce1"
+    },
+    "data/workspace.json.gz": {
+      "bytes": 35531,
+      "sha256": "67104d3fc7cd1886f4bea94bf11a4bb04bae36edc60f0ecab8e43087b1dc6668"
     },
     "data/yard-complete.json": {
       "bytes": 1591,
@@ -255,6 +271,18 @@
     "models/yard-complete-3.bin": {
       "bytes": 15387318,
       "sha256": "3d5cb1a6c4390adebf363a8e538ca0ce0b34ce3835b19fb42af10b25fc2e3224"
+    },
+    "models/bound/DJGS-DJ-DY2-JHY-BL-00001.glb": {
+      "bytes": 10992,
+      "sha256": "34636be556584553a508b6a410b34a9d6b96b013dca5350963d4328102720b56"
+    },
+    "models/bound/DJGS-DJ-DY2-JHY-BL-00011.glb": {
+      "bytes": 10948,
+      "sha256": "cadbcd86e15110f1fdd3ee65fd8def0b4f8a4c329e50689abf8be0d4c5817553"
+    },
+    "models/bound/DJGS-DJ-DY2-JHY-BL-00021.glb": {
+      "bytes": 10948,
+      "sha256": "919ab1f1b85a243126a759e852f7bfe5c21a3ca3181a50502a4709d72144daf9"
     },
     "textures/earth-east.jpg": {
       "bytes": 14055,
@@ -511,18 +539,6 @@
     "vendor/hls.min.js": {
       "bytes": 541012,
       "sha256": "7c47cd97d7a6e7b98d9623dd8ed9a6d45af4be4085e0c2001cd7175c2b4cfb07"
-    },
-    "models/bound/DJGS-DJ-DY2-JHY-BL-00001.glb": {
-      "bytes": 10992,
-      "sha256": "34636be556584553a508b6a410b34a9d6b96b013dca5350963d4328102720b56"
-    },
-    "models/bound/DJGS-DJ-DY2-JHY-BL-00011.glb": {
-      "bytes": 10948,
-      "sha256": "cadbcd86e15110f1fdd3ee65fd8def0b4f8a4c329e50689abf8be0d4c5817553"
-    },
-    "models/bound/DJGS-DJ-DY2-JHY-BL-00021.glb": {
-      "bytes": 10948,
-      "sha256": "919ab1f1b85a243126a759e852f7bfe5c21a3ca3181a50502a4709d72144daf9"
     },
     "vendor/three/LICENSE": {
       "bytes": 1081,

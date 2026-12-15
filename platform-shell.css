@@ -1,0 +1,110 @@
+/* Platform chrome and non-blocking model load states. */
+body{background-color:#061323;background-image:radial-gradient(ellipse at 48% 54%,#0e4460 0,transparent 65%),linear-gradient(90deg,#4bc6ed09 1px,transparent 1px),linear-gradient(0deg,#4bc6ed09 1px,transparent 1px);background-size:100vw 100vh,44px 44px,44px 44px}
+#blueprint{position:fixed;inset:0;width:100%;height:100%;color:#51d4e9;opacity:.45;pointer-events:none}
+#globe{opacity:0;transition:opacity .4s}
+body.has-scene:has(#login[hidden]) #globe{opacity:1}
+body.has-scene:has(#login[hidden]) #blueprint{display:none}
+.login{background:linear-gradient(100deg,#051223de 0%,#061c3099 53%,#061123e0 100%);overflow:auto}
+.login-intro h1{font-weight:600;letter-spacing:.04em;line-height:1.38;margin:20px 0}
+.login-intro h1 span{color:#75e7f0;font-size:clamp(22px,2.4vw,41px);font-weight:500;margin-top:.25em}
+.login-card{box-shadow:0 25px 80px #0005,0 0 46px #2a99d612}
+.login-card h2{margin:10px 0 24px}
+.login-card .remember{cursor:pointer;width:max-content}
+#loginSubmit{width:100%;letter-spacing:.12em}
+#shell[hidden]~.loading,#shell[hidden]~.fatal,body:has(#login:not([hidden])) :is(.loading,.fatal,.satellite-credit){display:none}
+.loading,.fatal{top:auto;bottom:110px;left:50%;right:auto;transform:translateX(-50%);max-width:min(90vw,480px);display:flex;align-items:center;gap:12px;width:max-content;line-height:1.5;z-index:5;padding:9px 15px;font-size:13px;box-shadow:0 4px 16px #00101c44;border-radius:5px}
+.loading{pointer-events:none;color:#cdedf6;top:45%;bottom:auto;border-color:#4ca8cc5c;background:#061e32e6}
+.loading .spinner{width:16px;height:16px;border-width:2px}
+.fatal{bottom:auto;top:38%;background:#172636fa;border:1px solid #ce995477}
+.fatal button{padding:6px 12px;white-space:nowrap}
+body[data-area="fusion"] :is(.loading,.fatal,.satellite-credit){display:none}
+body[data-area="launch"] :is(.loading,.fatal){top:32%}
+body:not(.scene-active) #globe,body:not(.scene-active) .satellite-credit{pointer-events:none}
+body:not(.scene-active) .satellite-credit{display:none}
+body:not(.scene-active) .scene-tools>:not(#aboutButton),body:not(.scene-active) #mainBridgeView{display:none}
+#content,.inspector,.chart-dock{bottom:76px}
+.guide-bar{bottom:0;left:0;right:0;border:0;border-top:1px solid #275472;border-radius:0;height:56px;background:#061727f5;padding:0 24px}
+.guide-bar>div{gap:14px}
+.guide-menu{bottom:64px}
+.guide-index{font-size:.92rem}
+.guide-actions button{font-size:.8rem;padding:.5rem .9rem}
+#connectionStatus,.guide-bar small{color:#88a8c0;font-size:12px}
+#connectionStatus:empty{display:none}
+.guide-bar .section-name{border-left:1px solid #2b4d60;padding-left:14px}
+.satellite-credit{right:24px;bottom:72px;max-width:305px;border-color:#3d658259;padding:6px 10px}
+.satellite-credit .terrain-options{margin:0;gap:8px}
+.satellite-credit .terrain-options select{padding:5px 7px;font-size:12px}
+.satellite-credit .terrain-options input[type=range]{width:64px}
+.satellite-credit .terrain-options label{display:flex;align-items:center;gap:5px}
+body[data-area=portal] .satellite-credit{bottom:72px}
+body:has(#inspector:not([hidden])) .satellite-credit{display:none}
+.portal>section,.portal-right{max-height:100%;overflow:auto;scrollbar-width:thin}
+.portal .portal-title{font-size:1.32rem;line-height:1.5;margin:10px 0}
+.portal .headline-num{margin:12px 0 3px}
+.portal .portal-right .panel{padding:20px}
+.portal .portal-right .activity{overflow-wrap:anywhere}
+.portal .asset-summary{margin-top:20px;display:grid;gap:12px}
+.asset-summary>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+.asset-summary span{color:#91afc2}
+.asset-summary b{font-weight:500}
+.portal .link-button{margin-top:12px}
+.portal .panel .focus-title{font:500 2.2rem Consolas,monospace;color:#7ce3ec;margin-top:12px}
+.portal .panel .focus-title.has-alert{color:#ffb56b}
+#mapCredit{color:#91b6d1;text-decoration:underline;text-underline-offset:3px}
+#cameraPlaybackStatus:empty{display:none}
+@media(max-width:1440px){
+ .guide-bar small{display:none}
+ .bridge-switch{left:322px}
+ .portal .panel,.portal .portal-right .panel{padding:16px}
+ .portal .headline-num{font-size:2.3rem}
+ .portal-right{gap:12px}
+ .portal .portal-title{font-size:1.16rem}
+ .portal .asset-summary{gap:9px}
+}
+@media(max-width:1200px){
+ .satellite-credit{left:24px;right:auto;bottom:72px}
+ .portal>section{max-height:calc(100% - 42px)}
+ body[data-area=management] .satellite-credit{left:290px;bottom:130px}
+ .guide-bar .section-name{display:none}
+ .guide-bar{padding:0 12px}
+ .bridge-switch{left:305px}
+}
+@media(max-width:800px){
+ .guide-bar>div{gap:6px}
+ .guide-bar .guide-index,#connectionStatus,.guide-bar small{display:none}
+ .guide-bar .guide-actions button{font-size:.73rem;padding:7px}
+ .guide-menu{right:10px;max-width:calc(100% - 20px)}
+ .bridge-switch{left:12px;top:186px}
+ body[data-area=portal] #content{top:242px}
+ .satellite-credit,body[data-area=management] .satellite-credit{bottom:65px;left:12px}
+ .scene-tools{max-width:45vw}
+ .login{align-items:safe center}
+ .scene-tools select,.scene-tools button:not(#aboutButton){display:none}
+}
+@media(max-height:760px){
+ .login{padding:18px 7vw;align-items:safe center}
+ .login-card{padding:22px 30px}
+ .login-card>.brand-icon{margin-bottom:14px}
+ .login-card h2{margin:6px 0 14px}
+ .login-card .remember{margin:14px 0}
+}
+@media(prefers-reduced-motion: reduce){#globe{transition:none}}
+
+.modal-card:has(#cameraVideo){width:min(1000px,94vw,calc(96vh + 42px));overflow:hidden;display:flex;flex-direction:column}
+.modal-card:has(#cameraVideo) .modal-head{padding:12px 20px}
+.modal-card:has(#cameraVideo) #modalBody{padding:14px 20px 18px;min-height:0;overflow:auto}
+.camera-device-tabs{gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#cameraMode{margin-left:auto}
+#clipSource{color:#9ebcd2;text-decoration:none;font-size:12px}
+#clipSource:hover{color:var(--cyan)}
+.public-video-wrap{width:100%;max-height:54vh}
+.public-video-wrap #cameraVideo{max-height:none;border:0}
+.modal-card:has(#cameraVideo) .video-input{margin-top:12px}
+.modal-card:has(#cameraVideo) .video-input input{font-size:.8rem}
+#cameraPlaybackStatus{padding:10px 0 0}
+@media(max-width:620px){
+ .camera-device-tabs button{padding:6px;font-size:12px}
+ #cameraMode{margin-left:0}
+ .camera-device-tabs{gap:6px}
+ .video-input input{flex-basis:100%}
+}

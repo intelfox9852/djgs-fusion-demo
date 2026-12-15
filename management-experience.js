@@ -1,4 +1,4 @@
-import * as T from 'three/webgpu';
+
 
 export const PROGRESS_COLORS={ahead:'#38dba0',late:'#ffd04b',normal:'#2c99ff'};
 export const SURFACE_CATEGORIES=new Set(['铺装','道路铺装','道路标线','调平层']);
@@ -24,7 +24,7 @@ export function inspectionIcon(kind){
 // Buttons are projected from the coded component's model coordinates. They stay
 // clickable at any zoom and do not change model geometry or feature identities.
 export class InspectionMarkers{
- constructor(scene){this.scene=scene;this.items=new Map();this.point=new T.Vector3();}
+ constructor(scene){this.scene=scene;this.items=new Map();this.point=scene.camera.position.clone();}
  sync(records=[]){
   const live=new Set();const locations=new Map();
   for(const record of records){
@@ -33,7 +33,7 @@ export class InspectionMarkers{
    if(!item){const button=document.createElement('button');button.className='inspection-marker';button.type='button';button.onclick=e=>{e.stopPropagation();this.scene.onInspection?.(record.id);};this.scene.labelLayer.append(button);item={button};this.items.set(record.id,item);}
    const safety=record.kind==='安全巡检',groupIndex=locations.get(record.code)||0;locations.set(record.code,groupIndex+1);
    const column=groupIndex%5,shift=column?Math.ceil(column/2)*48*(column%2?1:-1):0;
-   Object.assign(item,{record,component,offset:[shift,-Math.floor(groupIndex/5)*54],anchor:new T.Vector3(component.center[0],Math.max(component.bounds?.[1]?.[1]??component.center[1],component.center[1])+3,component.center[2])});
+   Object.assign(item,{record,component,offset:[shift,-Math.floor(groupIndex/5)*54],anchor:this.point.clone().set(component.center[0],Math.max(component.bounds?.[1]?.[1]??component.center[1],component.center[1])+3,component.center[2])});
    const button=item.button;button.dataset.inspectionId=record.id;button.dataset.kind=safety?'safety':'quality';button.dataset.code=record.code;button.dataset.closed=String(record.stage===3);button.setAttribute('aria-label',record.kind+'：'+component.name+'，'+record.status);button.title=record.kind+' / '+component.name+' / '+record.status;
    if(item.signature!==[record.kind,record.stage,record.status].join('|')){button.innerHTML=inspectionIcon(record.kind);const name=document.createElement('span');name.textContent=safety?'安全':'质量';button.append(name);const dot=document.createElement('i');dot.className='inspection-state';button.append(dot);item.signature=[record.kind,record.stage,record.status].join('|');}
   }

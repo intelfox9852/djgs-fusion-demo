@@ -7,7 +7,7 @@ function database(){if(!databasePromise)databasePromise=new Promise((resolve,rej
 async function read(){const db=await database();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).get(KEY);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function write(value){const db=await database();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 export async function packedJSON(file){
- const r=await originalFetch(new URL('data/'+file+'.gz?v=1.6.3',import.meta.url));
+ const r=await originalFetch(new URL('data/'+file+'.gz?v=1.6.4',import.meta.url));
  if(!r.ok)throw Error('无法读取业务数据');
  return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
 }
@@ -40,7 +40,7 @@ window.fetch=async(input,options={})=>{
  const u=new URL(typeof input==='string'?input:input.url,location.href);if(u.origin!==location.origin||!u.pathname.startsWith('/api/'))return originalFetch(input,options);
  try{const route=u.pathname.slice(5),method=options.method||input.method||'GET';let data;if(method.toUpperCase()==='POST'){
   const payload=JSON.parse(options.body||'{}');const work=queue.catch(()=>{}).then(()=>mutate(route,payload));queue=work;data=await work;
- }else if(route==='state')data=await load();else if(route==='health')data={service:'djgs-fusion-demo-static',storage:'当前浏览器IndexedDB',version:'v1.6.3'};else throw Error('未知接口');return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}});
+ }else if(route==='state')data=await load();else if(route==='health')data={service:'djgs-fusion-demo-static',storage:'当前浏览器IndexedDB',version:'v1.6.4'};else throw Error('未知接口');return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}});
  }catch(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json'}});}
 };
 window.djgsStaticStore={load,reset:()=>mutate('reset',{}),databaseName:DB_NAME};

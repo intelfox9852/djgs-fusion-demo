@@ -108,3 +108,6 @@ body:has(#inspector:not([hidden])) .satellite-credit{display:none}
  .camera-device-tabs{gap:6px}
  .video-input input{flex-basis:100%}
 }
+
+body:not(.yard-view) #yardViews,body.yard-view .scene-tools :is(#terrainOverview,#earthView,#displayMode,#deckLayers,#underground){display:none}
+body.yard-view .scene-tools #yardViews{display:block;max-width:115px}

@@ -1,5 +1,5 @@
 {
-  "version": "v1.6.3",
+  "version": "v1.6.4",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -17,12 +17,12 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "app.js": {
-      "bytes": 46516,
-      "sha256": "4619105d53267733b07669689b87b93ea6bf8e861c8c6051a82e871cccd37d39"
+      "bytes": 46840,
+      "sha256": "327cfd4f2133a15eb9e2a26f7ad14f46c9bc2c0ee9aaeff708a41b63d5992072"
     },
     "complete-yard.js": {
-      "bytes": 4268,
-      "sha256": "e5b59978aa2ab8723b335c77b5fad26a5e1a8d67a6aa4307891bc1665c97d169"
+      "bytes": 4352,
+      "sha256": "f728edc978834947a81061490a32b7e64fcd1bbdd01d12f8d055f696f7183c5d"
     },
     "context-terrain.js": {
       "bytes": 3216,
@@ -37,8 +37,8 @@
       "sha256": "570b1cd93a1d8bc0d5acce5df2ee4e71f7a771a1ab38ae718d1bf35a6acb513b"
     },
     "index.html": {
-      "bytes": 7962,
-      "sha256": "5dbebc6b665d7ef01fc1a79dd7aa41b5589d265b7b1973863ca1347bb8525050"
+      "bytes": 8225,
+      "sha256": "0d6aadf3fe63e64a72122416a54a9941472189b239480383e954cdd0df1ebe2a"
     },
     "launch-guide.js": {
       "bytes": 3022,
@@ -53,20 +53,20 @@
       "sha256": "0466881778ae06c093b3f41c0ba9217dca50cb2037609186ca06c699b6223396"
     },
     "platform-shell.css": {
-      "bytes": 6491,
-      "sha256": "214ada8bf6df0a624d586a7eb36be203436a4efbd242fea0ca64dc825364b10f"
+      "bytes": 6710,
+      "sha256": "a7cb8748077bcfd2ff8d2002ccedb0f6dfef3a80bd31bc7035c78aa36af664ee"
     },
     "README.md": {
       "bytes": 9412,
-      "sha256": "84bb179a41cfab30030f4f5f6c6df1fb4635fd00338764000e3b868f7592614c"
+      "sha256": "0ef084db16f46c22da983d88e06b73a8b754becaddc0ee576bf9e6e717ef06c4"
     },
     "road-finish.js": {
       "bytes": 10345,
       "sha256": "f9aad19b5cf52f6721d9eb3e99a82565bc610fd723260f139eb3a1c59b44746c"
     },
     "scene.js": {
-      "bytes": 29224,
-      "sha256": "85ef5221d540b03010b0af694d400dd71932e6c0cf42d921c83805bd32ac1a83"
+      "bytes": 29353,
+      "sha256": "bd3cb1e3ea5b88eb19237153b304c37142c43ddd9b264b4d3401f756624f5170"
     },
     "site-experience.css": {
       "bytes": 6356,
@@ -78,7 +78,7 @@
     },
     "static-store.js": {
       "bytes": 6342,
-      "sha256": "e9008cbe8141ed045efe6c543f191dc1d8db7f1ee142e2400d7c0198018a8074"
+      "sha256": "1893d35879253f76c1afcb0cd92b675ba02e2b080cad4fed250b3c671eef6e74"
     },
     "style.css": {
       "bytes": 24261,
@@ -87,6 +87,10 @@
     "three-water.mjs": {
       "bytes": 6983,
       "sha256": "b2b418ebf3764e0be5409803737492bc71ab9e4baea64faf46b539233a337aea"
+    },
+    "yard-finish.js": {
+      "bytes": 8893,
+      "sha256": "adceb6071dde6bc290075df3967ada407dab55d52557aff0a04bab9465c757d5"
     },
     "完整建模保留验证.json": {
       "bytes": 5291,
@@ -142,7 +146,7 @@
     },
     "data/project.json": {
       "bytes": 6224,
-      "sha256": "b1cfc4222e6121615e7fef47c35be5d475038e66abb76e73eb3fd743b23ff77f"
+      "sha256": "a741fe1cc6554a83378e782beb4536c34941eef88ee4c43db8b9e65991382185"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,

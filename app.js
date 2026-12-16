@@ -1,6 +1,6 @@
 import {comparisonSummary,inspectionIcon} from './management-experience.js?v=1.6.1';
-import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.6.3';
-import {packedJSON,registry} from './static-store.js?v=1.6.3';
+import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.6.4';
+import {packedJSON,registry} from './static-store.js?v=1.6.4';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('zh-CN');
 const steps=[
  ['portal','工程总览','桥梁与沿线地形'],
@@ -186,7 +186,7 @@ function loadRegistry(){
  }).catch(e=>{registration=null;throw e;});
 }
 function prepareRenderer(){
- if(!rendererPromise)rendererPromise=Promise.all([import('./scene.js?v=1.6.3'),loadRegistry()]).then(async ([{SceneManager}])=>{
+ if(!rendererPromise)rendererPromise=Promise.all([import('./scene.js?v=1.6.4'),loadRegistry()]).then(async ([{SceneManager}])=>{
    const manager=new SceneManager(project,records,{
      onPick:code=>selectComponent(code),onDevice:id=>deviceModal(id).catch(error),onInspection:inspectionModal,
      onLoading:text=>{
@@ -236,7 +236,7 @@ async function activateScene(){
 }
 async function main(){
  const [definition,rows,initial]=await Promise.all([
-   fetch('data/project.json?v=1.6.3').then(r=>r.json()),
+   fetch('data/project.json?v=1.6.4').then(r=>r.json()),
    packedJSON('workspace.json'),window.djgsStaticStore.load()
  ]);
  project=definition;state=initial;indexRecords(rows);
@@ -267,3 +267,14 @@ $('bridgeSelect').onchange=async e=>{
 };
 $('roadView').onclick=()=>{if(sceneActive){$('displayMode').value='solid';scene.setDisplay('solid');scene.focusRoad();}else toast('桥梁加载完成后可查看路面');};
 $('mainBridgeView').onclick=()=>{if(scene?.deckStage)scene.resetView();scene?.focusMainBridge();};
+
+$('yardViews').onchange=e=>{
+ const views={
+  works:[[46,4,-113],245,.63,-.49],
+  stock:[[-112,2,-107],156,-.25,-.41],
+  entry:[[-19,10,4],151,.55,-.24],
+  inside:[[105,5,-213],53,4.71,-.045]
+ };
+ const v=views[e.target.value];e.target.value='';
+ if(v&&sceneActive){scene.clearSelection();scene.frame(...v);}
+};

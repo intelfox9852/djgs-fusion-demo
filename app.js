@@ -1,6 +1,6 @@
 import {comparisonSummary,inspectionIcon} from './management-experience.js?v=1.6.1';
-import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.6.2';
-import {packedJSON,registry} from './static-store.js?v=1.6.2';
+import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.6.3';
+import {packedJSON,registry} from './static-store.js?v=1.6.3';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('zh-CN');
 const steps=[
  ['portal','工程总览','桥梁与沿线地形'],
@@ -168,7 +168,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.guide!=null)return goStep(Number(d.guide));if(d.source!=null){fusionTab=2;render();return toast(['按构件编码归集 6 项监测指标','2 个梁场机位，支持切换视频源','业务系统：设计、梁场与建管统一台账','人工填报：质量与安全巡检记录'][Number(d.source)]);}
  if(d.action)return action(d.action);
 })().catch(error);});
-$('homeBrand').onclick=()=>changeModule('portal').catch(error);$('resetView').onclick=()=>scene.focus();$('earthView').onclick=()=>scene.earth();$('underground').onclick=()=>{const on=scene.setUnderground();$('underground').classList.toggle('active',on);};$('aboutButton').onclick=about;$('closeModal').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});$('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(error);$('userMenu').onclick=()=>{$('login').hidden=false;$('shell').hidden=true;stopMonitoring();};$('guideToggle').onclick=()=>$('guideMenu').hidden=!$('guideMenu').hidden;$('guidePrevious').onclick=()=>goStep(Math.max(0,guide-1)).catch(error);$('guideNext').onclick=()=>goStep(guide===5?0:guide+1).catch(error);document.addEventListener('keydown',e=>{if(e.key==='Escape'){scene?.clearSelection();selectedCode=null;$('inspector').hidden=true;closeModal();$('guideMenu').hidden=true;}});
+$('homeBrand').onclick=()=>changeModule('portal').catch(error);$('resetView').onclick=()=>scene.resetView();$('earthView').onclick=()=>scene.earth();$('underground').onclick=()=>{const on=scene.setUnderground();$('underground').classList.toggle('active',on);};$('aboutButton').onclick=about;$('closeModal').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});$('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(error);$('userMenu').onclick=()=>{$('login').hidden=false;$('shell').hidden=true;stopMonitoring();};$('guideToggle').onclick=()=>$('guideMenu').hidden=!$('guideMenu').hidden;$('guidePrevious').onclick=()=>goStep(Math.max(0,guide-1)).catch(error);$('guideNext').onclick=()=>goStep(guide===5?0:guide+1).catch(error);document.addEventListener('keydown',e=>{if(e.key==='Escape'){scene?.clearSelection();selectedCode=null;$('inspector').hidden=true;closeModal();$('guideMenu').hidden=true;}});
 function clock(){$('clock').textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}clock();setInterval(clock,1000);
 // The business index can serve lists, work orders and reports before any GPU code runs.
 let activeBridge=new URLSearchParams(location.search).get('bridge');
@@ -186,7 +186,7 @@ function loadRegistry(){
  }).catch(e=>{registration=null;throw e;});
 }
 function prepareRenderer(){
- if(!rendererPromise)rendererPromise=Promise.all([import('./scene.js?v=1.6.2'),loadRegistry()]).then(async ([{SceneManager}])=>{
+ if(!rendererPromise)rendererPromise=Promise.all([import('./scene.js?v=1.6.3'),loadRegistry()]).then(async ([{SceneManager}])=>{
    const manager=new SceneManager(project,records,{
      onPick:code=>selectComponent(code),onDevice:id=>deviceModal(id).catch(error),onInspection:inspectionModal,
      onLoading:text=>{
@@ -236,7 +236,7 @@ async function activateScene(){
 }
 async function main(){
  const [definition,rows,initial]=await Promise.all([
-   fetch('data/project.json?v=1.6.2').then(r=>r.json()),
+   fetch('data/project.json?v=1.6.3').then(r=>r.json()),
    packedJSON('workspace.json'),window.djgsStaticStore.load()
  ]);
  project=definition;state=initial;indexRecords(rows);
@@ -266,4 +266,4 @@ $('bridgeSelect').onchange=async e=>{
  history.replaceState(null,'',url);render();await activateScene();
 };
 $('roadView').onclick=()=>{if(sceneActive){$('displayMode').value='solid';scene.setDisplay('solid');scene.focusRoad();}else toast('桥梁加载完成后可查看路面');};
-$('mainBridgeView').onclick=()=>scene?.focusMainBridge();
+$('mainBridgeView').onclick=()=>{if(scene?.deckStage)scene.resetView();scene?.focusMainBridge();};

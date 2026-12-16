@@ -1,5 +1,5 @@
 {
-  "version": "v1.6.2",
+  "version": "v1.6.3",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -17,8 +17,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "app.js": {
-      "bytes": 46471,
-      "sha256": "af1e2cd0845cfb17cb850acbda4f91a381dbb404006943441faea86750a11eee"
+      "bytes": 46516,
+      "sha256": "4619105d53267733b07669689b87b93ea6bf8e861c8c6051a82e871cccd37d39"
     },
     "complete-yard.js": {
       "bytes": 4268,
@@ -37,8 +37,8 @@
       "sha256": "570b1cd93a1d8bc0d5acce5df2ee4e71f7a771a1ab38ae718d1bf35a6acb513b"
     },
     "index.html": {
-      "bytes": 7941,
-      "sha256": "633603595701d52d75a2a7d54f93cd40ed9d8ccc2711b0b4ccd9b6e3a916c1e0"
+      "bytes": 7962,
+      "sha256": "5dbebc6b665d7ef01fc1a79dd7aa41b5589d265b7b1973863ca1347bb8525050"
     },
     "launch-guide.js": {
       "bytes": 3022,
@@ -58,15 +58,15 @@
     },
     "README.md": {
       "bytes": 9412,
-      "sha256": "2401754ffdb3951433b6bc4bceb0e6a6c9f9292a6dfd5b35957b3b70470a632c"
+      "sha256": "84bb179a41cfab30030f4f5f6c6df1fb4635fd00338764000e3b868f7592614c"
     },
     "road-finish.js": {
       "bytes": 10345,
       "sha256": "f9aad19b5cf52f6721d9eb3e99a82565bc610fd723260f139eb3a1c59b44746c"
     },
     "scene.js": {
-      "bytes": 28719,
-      "sha256": "d9b403c1f99c334ade3c6b98e7288d3b3a2e703fc3000b039b984d07fe3a4b4e"
+      "bytes": 29224,
+      "sha256": "85ef5221d540b03010b0af694d400dd71932e6c0cf42d921c83805bd32ac1a83"
     },
     "site-experience.css": {
       "bytes": 6356,
@@ -78,7 +78,7 @@
     },
     "static-store.js": {
       "bytes": 6342,
-      "sha256": "b3d749cd0ae4be9f290954af53db5de4900b7a2ba8a050fb60a40799ff2efacc"
+      "sha256": "e9008cbe8141ed045efe6c543f191dc1d8db7f1ee142e2400d7c0198018a8074"
     },
     "style.css": {
       "bytes": 24261,
@@ -142,7 +142,7 @@
     },
     "data/project.json": {
       "bytes": 6224,
-      "sha256": "d0fbe01e2213b9023fb870f67392dd738164dd2eb51ea4899d759e15ba28bf19"
+      "sha256": "b1cfc4222e6121615e7fef47c35be5d475038e66abb76e73eb3fd743b23ff77f"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,

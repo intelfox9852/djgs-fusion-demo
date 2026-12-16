@@ -1,4 +1,4 @@
-import {installRoad} from './road-finish.js?v=1.6.2';
+import {installRoad} from './road-finish.js?v=1.6.3';
 import {loadCompleteYard,restoreYardMaterial,highlightYardMaterial} from './complete-yard.js?v=1.6.1';
 import {createLaunchGuide} from './launch-guide.js?v=1.6.1';
 import {InspectionMarkers,comparisonStatus,PROGRESS_COLORS,SURFACE_CATEGORIES} from './management-experience.js?v=1.6.1';
@@ -16,7 +16,7 @@ const concat=arrays=>{const out=new Uint32Array(arrays.reduce((s,a)=>s+a.length,
 const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
 
 export class SceneManager {
- constructor(project,records,callbacks){Object.assign(this,{project,records,...callbacks});this.byCode=new Map(records.map(r=>[r.code,r]));this.models={};this.promises={};this.yardModels=[];this.devices=[];this.module='portal';this.activeBridge=BRIDGES.includes(new URLSearchParams(location.search).get('bridge'))?new URLSearchParams(location.search).get('bridge'):'wj';this.view='actual';this.loadingCount=0;this.launchDistance=0;this.underground=false;this.stageState={};this.display='outline';this.water=[];this.labels=[];this.pickables=[];this.loader=new GLTFLoader();this.raycaster=new T.Raycaster();this.pointer=new T.Vector2();this.frames={wj:null,jhy:null,yard:null,launch:null};this.earthMode=false;this.imageryMode='ai';this.imageryMaterials={};this.waterVisible=true;this.waterOpacity=.94;this.reflections=new Map();}
+ constructor(project,records,callbacks){Object.assign(this,{project,records,...callbacks});this.byCode=new Map(records.map(r=>[r.code,r]));this.models={};this.promises={};this.yardModels=[];this.devices=[];this.module='portal';this.activeBridge=BRIDGES.includes(new URLSearchParams(location.search).get('bridge'))?new URLSearchParams(location.search).get('bridge'):'wj';this.view='actual';this.loadingCount=0;this.launchDistance=0;this.underground=false;this.stageState={};this.deckStage=0;this.display='outline';this.water=[];this.labels=[];this.pickables=[];this.loader=new GLTFLoader();this.raycaster=new T.Raycaster();this.pointer=new T.Vector2();this.frames={wj:null,jhy:null,yard:null,launch:null};this.earthMode=false;this.imageryMode='ai';this.imageryMaterials={};this.waterVisible=true;this.waterOpacity=.94;this.reflections=new Map();}
  async init(){
   this.scene=new T.Scene();this.scene.background=new T.Color('#172736');this.camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.08,50000);this.renderer=new T.WebGPURenderer({antialias:true,reversedDepthBuffer:true,forceWebGL:new URLSearchParams(location.search).get('webgl')==='1'});await this.renderer.init();this.backend=this.renderer.backend.isWebGPUBackend?'WebGPU':'WebGL2';this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.setSize(innerWidth,innerHeight);this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.05;document.getElementById('globe').append(this.renderer.domElement);this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.enableDamping=true;this.controls.minDistance=2;this.controls.maxDistance=20000;this.controls.maxPolarAngle=Math.PI*.98;this.controls.addEventListener('change',()=>this.requestRender());
   this.scene.add(new T.AmbientLight(0xffffff,.55));this.scene.add(new T.HemisphereLight(0xe6f3ff,0x69797f,2.1));const sun=new T.DirectionalLight(0xfff7e8,2.2);sun.position.set(300,600,250);this.scene.add(sun);const fill=new T.DirectionalLight(0xc6e5ff,.9);fill.position.set(-300,150,-300);this.scene.add(fill);
@@ -50,11 +50,11 @@ export class SceneManager {
  currentBridge(){return this.module==='management'?'jhy':this.activeBridge;}
  async applyTerrainImagery(bid){const root=this.models[bid+'-terrain']?.root;if(!root)return;const material=await this.getImageryMaterial(bid,this.imageryMode);root.traverse(o=>{if(o.userData.terrain||o.userData.contextRoad)o.material=material;});}
  releaseUnusedImagery(){const keep=this.currentBridge()+':'+this.imageryMode;for(const [key,promise]of Object.entries(this.imageryMaterials)){if(key===keep||!this.models[key.split(':')[0]]?.ready)continue;delete this.imageryMaterials[key];promise.then(material=>{for(const map of material.userData.maps){map.dispose();map.image=null;}material.userData.maps=[];material.colorNode=null;material.dispose();}).catch(()=>{});}}
- async setBridge(bid){if(!BRIDGES.includes(bid))return;await this.busy('正在切换：'+this.project.assets[bid].name,async()=>{await this.loadBridge(bid);await this.applyTerrainImagery(bid);this.activeBridge=bid;this.clearSelection();this.syncVisibility();this.applyProgress();this.focus(this.module);this.releaseUnusedImagery();});}
+ async setBridge(bid){if(!BRIDGES.includes(bid))return;await this.busy('正在切换：'+this.project.assets[bid].name,async()=>{await this.loadBridge(bid);await this.applyTerrainImagery(bid);this.activeBridge=bid;this.setDeckStage(0);this.clearSelection();this.syncVisibility();this.applyProgress();this.focus(this.module);this.releaseUnusedImagery();});}
  async setImageryMode(mode){if(!['ai','original'].includes(mode))return;this.imageryMode=mode;await this.busy(mode==='ai'?'正在加载增强影像':'正在加载高清原图',()=>this.applyTerrainImagery(this.currentBridge()));this.releaseUnusedImagery();this.requestRender();}
  focusRoad(){
   const m=this.models[this.currentBridge()];if(!m?.roadView)return;
-  this.earthMode=false;this.deckStage=0;this.syncVisibility();this.applyProgress();
+  this.earthMode=false;this.setDeckStage(0);this.syncVisibility();this.applyProgress();
   this.frame(m.roadView.toArray(),29,m.roadHeading,-.32);
  }
  focusMainBridge(){const bid=this.currentBridge(),rows=this.records.filter(r=>r.asset===bid&&(r.assembly==='steel120'||r.category==='主桥钢桁梁'));if(!rows.length){this.onStatus('当前桥梁没有独立大跨主桥');return;}this.clearSelection();const lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.bounds[0][i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.bounds[1][i])));this.frame(lo.map((v,i)=>(v+hi[i])/2),Math.max(hi[0]-lo[0],hi[2]-lo[2])*1.75,1.1,-.45);}
@@ -69,7 +69,7 @@ export class SceneManager {
  async loadLaunch(){if(this.models.launch)return;if(this.promises.launch)return this.promises.launch;return this.promises.launch=this.busy('正在加载钢桁梁',async()=>{const glb=await this.readGLB('models/launch-components.glb.gz'),root=glb.scene;root.traverse(o=>{if(o.isMesh){o.material=new T.MeshStandardMaterial({color:'#91adb9',roughness:.6,metalness:.18});o.userData.asset='launch';this.pickables.push(o);}});this.models.launch={root,ready:true,rows:this.records.filter(r=>r.asset==='launch')};this.scene.add(root);const support=this.launchGroup=new T.Group();this.scene.add(support);for(const x of [-60,-30,0,30,60,90]){this.box(support,[x,1.6,0],[4,3.2,44],'#617f92','顶推支承台座');this.box(support,[x,3.5,0],[4,.6,44],'#6bb1c7','顶推滑道');}this.guideEntity=createLaunchGuide();support.add(this.guideEntity);this.guideEntity.position.x=this.launchDistance;this.models.launch.root.position.x=this.launchDistance;this.syncVisibility();}).catch(e=>{delete this.promises.launch;throw e;});}
  async setModule(module,view='actual'){
   const token=this.moduleSerial=(this.moduleSerial||0)+1;
-  this.module=module;this.view=view;this.earthMode=false;
+  this.setDeckStage(0);this.module=module;this.view=view;this.earthMode=false;
   this.clearSelection();this.showDevices(null);this.syncVisibility();
   const bid=this.currentBridge();
   if(['yard','site'].includes(module))await this.loadYard();
@@ -101,7 +101,18 @@ export class SceneManager {
  }
  setProgressView(view){this.view=view;this.clearSelection();this.applyProgress();this.inspectionMarkers?.update();if(view==='compare')this.focusProgressRange(110,140);}
  focusProgressRange(from,to){const rows=this.records.filter(r=>r.asset==='jhy'&&r.category==='墩柱'&&(()=>{const p=Number((r.sourceUnit.match(/(\d+)号/)||[])[1]);return p>=from&&p<=to;})());if(!rows.length)return;const lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.bounds[0][i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.bounds[1][i])));this.frame(lo.map((v,i)=>(v+hi[i])/2),Math.max(hi[0]-lo[0],hi[2]-lo[2])*1.25+60,1.1,-.45);}
- cycleDeck(){this.deckStage=((this.deckStage||0)+1)%3;this.clearSelection();this.applyProgress();this.onStatus(['显示完整桥面：沥青铺装、调平层与标线','隐藏铺装及标线，查看调平层','隐藏铺装与调平层，查看箱梁及梁端构造'][this.deckStage]);return this.deckStage;}
+ setDeckStage(stage){
+  this.deckStage=stage;
+  const button=document.getElementById('deckLayers');
+  button.textContent=['桥面分层','分层·调平层','分层·箱梁'][stage];
+  button.title=['查看调平层','查看箱梁','恢复完整桥面'][stage];
+  button.classList.toggle('active',stage!==0);
+ }
+ resetView(){
+  if(this.deckStage){this.setDeckStage(0);this.clearSelection();this.applyProgress();}
+  this.focus();
+ }
+ cycleDeck(){this.setDeckStage((this.deckStage+1)%3);this.clearSelection();this.applyProgress();this.onStatus(['显示完整桥面：沥青铺装、调平层与标线','隐藏铺装及标线，查看调平层','隐藏铺装与调平层，查看箱梁及梁端构造'][this.deckStage]);return this.deckStage;}
  setDisplay(mode){this.display=mode;this.applyDisplay();}
  applyDisplay(){for(const bid of BRIDGES){const m=this.models[bid];if(!m)continue;m.mesh.visible=this.display!=='wire';m.road.visible=m.roadMode&&m.mesh.visible;m.wire.visible=this.display!=='solid';m.mesh.material.polygonOffset=this.display==='outline';m.mesh.material.polygonOffsetFactor=0;m.mesh.material.polygonOffsetUnits=1;m.wire.material.depthTest=this.display!=='wire';}this.requestRender();}
  clearSelection(){if(this.selected){this.selected.mesh.removeFromParent();this.selected.mesh.geometry.dispose();this.selected.mesh.material.dispose();this.selected=null;}for(const m of this.yardModels)m.root.traverse(o=>{if(o.isMesh)restoreYardMaterial(o);});}

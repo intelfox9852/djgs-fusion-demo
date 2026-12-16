@@ -1,0 +1,30 @@
+{
+  "service": "https://jiangsu.tianditu.gov.cn/historyraster/rest/services/History/js_yxdt_2021/MapServer",
+  "level": 19,
+  "originTile": [
+    434432,
+    82209
+  ],
+  "tiles": [
+    68,
+    58
+  ],
+  "registration": [
+    [
+      13.36519208,
+      -0.02014362,
+      133.19289599999956
+    ],
+    [
+      0.003278574976,
+      11.205342304,
+      265.51707199999964
+    ]
+  ],
+  "inliers": 93,
+  "raster": [
+    17280,
+    14400
+  ],
+  "gutter": 8
+}

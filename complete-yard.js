@@ -1,4 +1,5 @@
-import {finishYard} from './yard-finish.js?v=1.6.4';
+import {installSatellite} from './yard-satellite.js?v=1.6.5';
+import {finishYard} from './yard-finish.js?v=1.6.5';
 import * as T from 'three/webgpu';
 
 export async function loadCompleteYard(scene){
@@ -20,7 +21,7 @@ export async function loadCompleteYard(scene){
  boxes.sort((a,b)=>a.name.localeCompare(b.name));beams.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
  const codes=scene.project.yardCodes.slice().sort((a,b)=>{const ra=scene.byCode.get(a),rb=scene.byCode.get(b);return (ra.alias==='Y-0231'?-2:scene.stageState[a]?.stage===7?1:0)-(rb.alias==='Y-0231'?-2:scene.stageState[b]?.stage===7?1:0)||a.localeCompare(b);});
  const sources=[...boxes,...beams];if(sources.length<codes.length)throw Error('完整梁场可关联梁片数量不足');
- finishYard(scene,root);const binding=[];
+ finishYard(scene,root);installSatellite(scene,root);const binding=[];
  codes.forEach((code,i)=>{
   const source=sources[i],record=scene.byCode.get(code),box=new T.Box3().setFromObject(source),center=box.getCenter(new T.Vector3()).toArray(),size=box.getSize(new T.Vector3()).toArray();
   source.traverse(o=>{if(!o.isMesh)return;const mats=(Array.isArray(o.material)?o.material:[o.material]).map(m=>m.clone());o.material=Array.isArray(o.material)?mats:mats[0];o.userData.yardMaterialState=mats.map(m=>({color:m.color?.clone(),emissive:m.emissive?.clone()}));o.userData.code=code;});

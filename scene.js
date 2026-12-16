@@ -1,5 +1,5 @@
-import {installRoad} from './road-finish.js?v=1.6.4';
-import {loadCompleteYard,restoreYardMaterial,highlightYardMaterial} from './complete-yard.js?v=1.6.4';
+import {installRoad} from './road-finish.js?v=1.6.5';
+import {loadCompleteYard,restoreYardMaterial,highlightYardMaterial} from './complete-yard.js?v=1.6.5';
 import {createLaunchGuide} from './launch-guide.js?v=1.6.1';
 import {InspectionMarkers,comparisonStatus,PROGRESS_COLORS,SURFACE_CATEGORIES} from './management-experience.js?v=1.6.1';
 import {loadContextTerrain,createYardBackdrop} from './context-terrain.js?v=1.6.1';
@@ -23,7 +23,7 @@ export class SceneManager {
   this.satelliteCredit=document.createElement('div');this.satelliteCredit.className='satellite-credit';this.satelliteCredit.hidden=true;this.satelliteCredit.innerHTML='<div class="terrain-options"><select id="imageryMode" aria-label="影像显示"><option value="ai">增强影像</option><option value="original">原始影像</option></select><label><input id="riverVisible" type="checkbox" checked>水面</label><label>透明度<input aria-label="水面透明度" id="riverOpacity" type="range" min="20" max="100" value="94"></label></div>' ;document.body.append(this.satelliteCredit);document.getElementById('imageryMode').onchange=e=>this.setImageryMode(e.target.value).catch(e=>this.onStatus(e.message));document.getElementById('riverVisible').onchange=e=>this.setWaterVisible(e.target.checked);document.getElementById('riverOpacity').oninput=e=>this.setWaterOpacity(Number(e.target.value)/100);this.labelLayer=document.createElement('div');this.labelLayer.className='model-label-layer';document.getElementById('globe').append(this.labelLayer);this.inspectionMarkers=new InspectionMarkers(this);
   let down=null;this.renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);this.renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)this.pickAt(e.clientX,e.clientY);down=null;});this.renderer.domElement.addEventListener('dblclick',()=>{if(this.selected)this.selectCode(this.selected.record.code,true);});
   addEventListener('resize',()=>{this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight);this.requestRender();});
-  this.renderer.setAnimationLoop(ms=>{this.controls.update();if(ms-(this.lastFrame||0)<30)return;this.lastFrame=ms;for(const w of this.water)if(visible(w.mesh))w.effect.update(ms/1000);this.updateLabels();this.renderer.render(this.scene,this.camera);this.renderedFrames=(this.renderedFrames||0)+1;});
+  this.renderer.setAnimationLoop(ms=>{this.controls.update();if(ms-(this.lastFrame||0)<30)return;this.lastFrame=ms;this.updateSatellite?.(ms);for(const w of this.water)if(visible(w.mesh))w.effect.update(ms/1000);this.updateLabels();this.renderer.render(this.scene,this.camera);this.renderedFrames=(this.renderedFrames||0)+1;});
   return this;
  }
  requestRender(){this.scene?.updateMatrixWorld(true);}

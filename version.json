@@ -1,5 +1,5 @@
 {
-  "version": "v1.6.4",
+  "version": "v1.6.5",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -18,11 +18,11 @@
     },
     "app.js": {
       "bytes": 46840,
-      "sha256": "327cfd4f2133a15eb9e2a26f7ad14f46c9bc2c0ee9aaeff708a41b63d5992072"
+      "sha256": "1bf3b852a0f2ec104f9c2ee15ad399352d10dd72b8eba60f7ed1cad653d65be0"
     },
     "complete-yard.js": {
-      "bytes": 4352,
-      "sha256": "f728edc978834947a81061490a32b7e64fcd1bbdd01d12f8d055f696f7183c5d"
+      "bytes": 4444,
+      "sha256": "82281603ac126ac7d84879f35f24c796c905d84375efd84e4fe336eb87cd23ba"
     },
     "context-terrain.js": {
       "bytes": 3216,
@@ -38,7 +38,7 @@
     },
     "index.html": {
       "bytes": 8225,
-      "sha256": "0d6aadf3fe63e64a72122416a54a9941472189b239480383e954cdd0df1ebe2a"
+      "sha256": "2184cfe0c05624bf08ad41c4dd9e8291113c0e0e2055d55dfe1b63710f3b3b18"
     },
     "launch-guide.js": {
       "bytes": 3022,
@@ -57,16 +57,16 @@
       "sha256": "a7cb8748077bcfd2ff8d2002ccedb0f6dfef3a80bd31bc7035c78aa36af664ee"
     },
     "README.md": {
-      "bytes": 9412,
-      "sha256": "0ef084db16f46c22da983d88e06b73a8b754becaddc0ee576bf9e6e717ef06c4"
+      "bytes": 9515,
+      "sha256": "189b966d113755cd76fea44d55445a4afe69d6830fbf74c2c3a47b2d1281d6f3"
     },
     "road-finish.js": {
       "bytes": 10345,
       "sha256": "f9aad19b5cf52f6721d9eb3e99a82565bc610fd723260f139eb3a1c59b44746c"
     },
     "scene.js": {
-      "bytes": 29353,
-      "sha256": "bd3cb1e3ea5b88eb19237153b304c37142c43ddd9b264b4d3401f756624f5170"
+      "bytes": 29380,
+      "sha256": "f65db9b8ff5dd746b82338b6940d08106f5787caa8e3c9f6913f1bda1591685b"
     },
     "site-experience.css": {
       "bytes": 6356,
@@ -78,7 +78,7 @@
     },
     "static-store.js": {
       "bytes": 6342,
-      "sha256": "1893d35879253f76c1afcb0cd92b675ba02e2b080cad4fed250b3c671eef6e74"
+      "sha256": "a569804f5d2ff30174159de15a545a114dac3f86e820328a6e191a3605b278b3"
     },
     "style.css": {
       "bytes": 24261,
@@ -91,6 +91,10 @@
     "yard-finish.js": {
       "bytes": 8893,
       "sha256": "adceb6071dde6bc290075df3967ada407dab55d52557aff0a04bab9465c757d5"
+    },
+    "yard-satellite.js": {
+      "bytes": 4012,
+      "sha256": "807b140c5dc9cd74b7add8bfc1351c166bf4067bf8984debd6240653cba1d60b"
     },
     "完整建模保留验证.json": {
       "bytes": 5291,
@@ -146,7 +150,7 @@
     },
     "data/project.json": {
       "bytes": 6224,
-      "sha256": "a741fe1cc6554a83378e782beb4536c34941eef88ee4c43db8b9e65991382185"
+      "sha256": "3be22f91f31987ae1d23ffa0533ae8add3b5f7abf99326a6d9ed49c1ad650be6"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,
@@ -579,6 +583,158 @@
     "vendor/three/utils/SkeletonUtils.js": {
       "bytes": 11535,
       "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+    },
+    "yard-l19/0-0.jpg": {
+      "bytes": 1491962,
+      "sha256": "f297dd505efc4aab97b2034d9de1dd02f565d154a66ee094ba8f415c82001873"
+    },
+    "yard-l19/0-1.jpg": {
+      "bytes": 1585875,
+      "sha256": "f4dbba3aa3848225470f9fee36cd26c2b22eb72968bab6ad18230749e27bbeae"
+    },
+    "yard-l19/0-2.jpg": {
+      "bytes": 1371124,
+      "sha256": "2abab9a92937725509b94745300d2ad52e88f748c9a21a010e6766bdd6012793"
+    },
+    "yard-l19/0-3.jpg": {
+      "bytes": 1380646,
+      "sha256": "7d4b45d40fe77f2f51b55513a22acbe22887278c242bc635923a7b6942fc2f9c"
+    },
+    "yard-l19/0-4.jpg": {
+      "bytes": 1387121,
+      "sha256": "1cd2eef016dfcda2266c91f33dc5656cbe66456d23b9ab14d8ba431e0af24f26"
+    },
+    "yard-l19/0-5.jpg": {
+      "bytes": 1436972,
+      "sha256": "8a5b1d346456c9e151c5db920d648c6e7efa6d0fc98bc3bd82fa79dba6033840"
+    },
+    "yard-l19/1-0.jpg": {
+      "bytes": 1311184,
+      "sha256": "40f9da00722a47195058800b724f1820c74a33fe010f45504beda9a9e5d16d23"
+    },
+    "yard-l19/1-1.jpg": {
+      "bytes": 1611928,
+      "sha256": "4a82a92f1b0acb723e4a7b6540f5aceabfc187dffb441b836f598609a9054f33"
+    },
+    "yard-l19/1-2.jpg": {
+      "bytes": 1446686,
+      "sha256": "9ab04891758d152768bb43b7df68d3d1270c82b8a2abda7ce9bc47f157304356"
+    },
+    "yard-l19/1-3.jpg": {
+      "bytes": 1440797,
+      "sha256": "c12e3dfad77a0fd04da230257d84423bc9d967792db84279ed5406f7dbf7322a"
+    },
+    "yard-l19/1-4.jpg": {
+      "bytes": 1515922,
+      "sha256": "2a5698cb0d27ac6b27af3026c0a849d6224600c757d10fe2fd2c12fe09d80463"
+    },
+    "yard-l19/1-5.jpg": {
+      "bytes": 1381224,
+      "sha256": "95aff44d700d93109bd322b6751345a46a9e4eecb0dad1ad238e19fee283897a"
+    },
+    "yard-l19/2-0.jpg": {
+      "bytes": 1210291,
+      "sha256": "e043f3103b2b181d4c85a9bd4ff07170d31c3814c681099548b367b4cc9272ac"
+    },
+    "yard-l19/2-1.jpg": {
+      "bytes": 1422925,
+      "sha256": "6b16800fa86ea5392cf5d568c9c9ee698b539a8e8e8ab41012972d06f79b0681"
+    },
+    "yard-l19/2-2.jpg": {
+      "bytes": 1467591,
+      "sha256": "706fd1e66357d5758350dba022fc8cd8318db4dd9a56e5db2b216b4b27987eb9"
+    },
+    "yard-l19/2-3.jpg": {
+      "bytes": 1460841,
+      "sha256": "4388569f09364613465628970d2e8fb197e73593d517d79b2718a20f42f0d64a"
+    },
+    "yard-l19/2-4.jpg": {
+      "bytes": 1436876,
+      "sha256": "74226591fe51581f9b9fa0fd30f2da91d89d14d54314b89213e8ea294ce89bd7"
+    },
+    "yard-l19/2-5.jpg": {
+      "bytes": 1497361,
+      "sha256": "89d1fff9398796e0e60b405fac7aaf0e82c381f372b7bf81b4d2a6facc0cf34f"
+    },
+    "yard-l19/3-0.jpg": {
+      "bytes": 1272100,
+      "sha256": "51116ae60f3fc1b25c702607fd05d2c39876ed275d8e56e0a6745881a59dc4f8"
+    },
+    "yard-l19/3-1.jpg": {
+      "bytes": 1506162,
+      "sha256": "199ae92e8dc6201531d943902c2a1ace5994ebcad8ad24a99a0cea6aaf88ed2d"
+    },
+    "yard-l19/3-2.jpg": {
+      "bytes": 1605727,
+      "sha256": "2da23a665f68aa62bb8a7d09451380a93887558adfd61ed8d698feff1f56d337"
+    },
+    "yard-l19/3-3.jpg": {
+      "bytes": 1486820,
+      "sha256": "1c69ec32b14f9570602361d2d2935e7aa398a9f7c5689258ce8f6d0eb2627315"
+    },
+    "yard-l19/3-4.jpg": {
+      "bytes": 1428789,
+      "sha256": "24c22b264ad4d8bbe9a6385302f2a2360edaa67b388223ca331b0792cb30dcf7"
+    },
+    "yard-l19/3-5.jpg": {
+      "bytes": 1551288,
+      "sha256": "4b5b5d05302973980b82ee32c293773386555d9f48c1a82e36c25c6f4da8e5d9"
+    },
+    "yard-l19/4-0.jpg": {
+      "bytes": 1395503,
+      "sha256": "baaac341d372d338d5607a86483c8a401b21e88e35cf709af77b3ce3b0833143"
+    },
+    "yard-l19/4-1.jpg": {
+      "bytes": 1493602,
+      "sha256": "3b0e44d2dfa8b673631e33d91a77862aa63402f1fd4e1cd7d7c87e313a7d6927"
+    },
+    "yard-l19/4-2.jpg": {
+      "bytes": 1512312,
+      "sha256": "ee612f3b2b4350bb9887c5b88eb641fe4581935b6db02c87955e6f27d140a5cf"
+    },
+    "yard-l19/4-3.jpg": {
+      "bytes": 1452041,
+      "sha256": "322abf30fadc9d7b33394e56d39a61ec115b5ac34fb8d047f17b9e9405e6e292"
+    },
+    "yard-l19/4-4.jpg": {
+      "bytes": 1380057,
+      "sha256": "ad6f243548e2cd20b1c5782b51538977a0df1ac7ad3e8ea7a5513200f9824aa5"
+    },
+    "yard-l19/4-5.jpg": {
+      "bytes": 1355567,
+      "sha256": "5d2da8e486e7a29f95eec866e7b2adaa7ba5bd98eefd0ac7e48d2502ee13dcc9"
+    },
+    "yard-l19/5-0.jpg": {
+      "bytes": 1412878,
+      "sha256": "dd43db5088928a9f8843c160613af4133e1f167ef3f4ea20436081b196631e34"
+    },
+    "yard-l19/5-1.jpg": {
+      "bytes": 1654212,
+      "sha256": "5c4a1080f59288511e027acf16c8a04b17484e690f30f1083b0d07d79ff828bf"
+    },
+    "yard-l19/5-2.jpg": {
+      "bytes": 1451099,
+      "sha256": "fc1c3871db9113008f9b1192c5d11e1b7cea75693878332929c14094414f696b"
+    },
+    "yard-l19/5-3.jpg": {
+      "bytes": 1538674,
+      "sha256": "54e10d0913a98fa977b423d4a4c6f3d8b3351871500c526a7a68e99277787baa"
+    },
+    "yard-l19/5-4.jpg": {
+      "bytes": 1447499,
+      "sha256": "ffcdbb4f09c8bc52402b961058343fd46417c99234a17cf39c2db8cb276a1a8b"
+    },
+    "yard-l19/5-5.jpg": {
+      "bytes": 1473629,
+      "sha256": "38ffc04bbd36a5bef810775b70c35c081a8dc90dfc7584b13c2990e3c13b640e"
+    },
+    "yard-l19/base.jpg": {
+      "bytes": 4231861,
+      "sha256": "621a3ce6808bc48588ef2cf28b24f42958e38f6a13a71116637dbdbfe780b320"
+    },
+    "yard-l19/source.json": {
+      "bytes": 483,
+      "sha256": "dde1bf2bcd12a2a6d2a1fbffee45ab2771d8f270ba228748a9c05050235cb78f"
     }
   }
 }

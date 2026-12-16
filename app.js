@@ -1,6 +1,6 @@
 import {comparisonSummary,inspectionIcon} from './management-experience.js?v=1.6.1';
-import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.6.4';
-import {packedJSON,registry} from './static-store.js?v=1.6.4';
+import {sitePanel,showSiteDevice,closeSiteModal} from './site-experience.js?v=1.6.5';
+import {packedJSON,registry} from './static-store.js?v=1.6.5';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('zh-CN');
 const steps=[
  ['portal','工程总览','桥梁与沿线地形'],
@@ -186,7 +186,7 @@ function loadRegistry(){
  }).catch(e=>{registration=null;throw e;});
 }
 function prepareRenderer(){
- if(!rendererPromise)rendererPromise=Promise.all([import('./scene.js?v=1.6.4'),loadRegistry()]).then(async ([{SceneManager}])=>{
+ if(!rendererPromise)rendererPromise=Promise.all([import('./scene.js?v=1.6.5'),loadRegistry()]).then(async ([{SceneManager}])=>{
    const manager=new SceneManager(project,records,{
      onPick:code=>selectComponent(code),onDevice:id=>deviceModal(id).catch(error),onInspection:inspectionModal,
      onLoading:text=>{
@@ -236,7 +236,7 @@ async function activateScene(){
 }
 async function main(){
  const [definition,rows,initial]=await Promise.all([
-   fetch('data/project.json?v=1.6.4').then(r=>r.json()),
+   fetch('data/project.json?v=1.6.5').then(r=>r.json()),
    packedJSON('workspace.json'),window.djgsStaticStore.load()
  ]);
  project=definition;state=initial;indexRecords(rows);

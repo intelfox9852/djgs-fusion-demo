@@ -21,7 +21,7 @@ body[data-area="fusion"] :is(.loading,.fatal,.satellite-credit){display:none}
 body[data-area="launch"] :is(.loading,.fatal){top:32%}
 body:not(.scene-active) #globe,body:not(.scene-active) .satellite-credit{pointer-events:none}
 body:not(.scene-active) .satellite-credit{display:none}
-body:not(.scene-active) .scene-tools>:not(#aboutButton),body:not(.scene-active) #mainBridgeView{display:none}
+body:not(.scene-active) .scene-tools>:not(#aboutButton),body:not(.scene-active) #roadView,body:not(.scene-active) #mainBridgeView{display:none}
 #content,.inspector,.chart-dock{bottom:76px}
 .guide-bar{bottom:0;left:0;right:0;border:0;border-top:1px solid #275472;border-radius:0;height:56px;background:#061727f5;padding:0 24px}
 .guide-bar>div{gap:14px}

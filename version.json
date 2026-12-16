@@ -1,5 +1,5 @@
 {
-  "version": "v1.6.1",
+  "version": "v1.6.2",
   "edition": "threejs-webgpu-full-detail",
   "components": 30543,
   "renderer": "Three.js r187",
@@ -17,8 +17,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "app.js": {
-      "bytes": 46297,
-      "sha256": "57cb065edfc74407a76aae991ce28ce170524563eb99c16fc2eefabea11266d8"
+      "bytes": 46471,
+      "sha256": "af1e2cd0845cfb17cb850acbda4f91a381dbb404006943441faea86750a11eee"
     },
     "complete-yard.js": {
       "bytes": 4268,
@@ -37,8 +37,8 @@
       "sha256": "570b1cd93a1d8bc0d5acce5df2ee4e71f7a771a1ab38ae718d1bf35a6acb513b"
     },
     "index.html": {
-      "bytes": 7904,
-      "sha256": "127b3d24db1a59b847797c7068d933078be9fa16005a93e0cc9f8588c4571aca"
+      "bytes": 7941,
+      "sha256": "633603595701d52d75a2a7d54f93cd40ed9d8ccc2711b0b4ccd9b6e3a916c1e0"
     },
     "launch-guide.js": {
       "bytes": 3022,
@@ -53,16 +53,20 @@
       "sha256": "0466881778ae06c093b3f41c0ba9217dca50cb2037609186ca06c699b6223396"
     },
     "platform-shell.css": {
-      "bytes": 6457,
-      "sha256": "74ff646d817c9feae192038b926823cc58aba04219035eaeeca96a5b7f5cba33"
+      "bytes": 6491,
+      "sha256": "214ada8bf6df0a624d586a7eb36be203436a4efbd242fea0ca64dc825364b10f"
     },
     "README.md": {
       "bytes": 9412,
-      "sha256": "a894bc45dd4365afb94906114b48532d39d8451bce1175445a464c68cc276e7d"
+      "sha256": "2401754ffdb3951433b6bc4bceb0e6a6c9f9292a6dfd5b35957b3b70470a632c"
+    },
+    "road-finish.js": {
+      "bytes": 10345,
+      "sha256": "f9aad19b5cf52f6721d9eb3e99a82565bc610fd723260f139eb3a1c59b44746c"
     },
     "scene.js": {
-      "bytes": 28261,
-      "sha256": "b6e9b6163163b164e5b25602e207039810e6fdd45c02b51dac86ecd2c01b3933"
+      "bytes": 28719,
+      "sha256": "d9b403c1f99c334ade3c6b98e7288d3b3a2e703fc3000b039b984d07fe3a4b4e"
     },
     "site-experience.css": {
       "bytes": 6356,
@@ -74,7 +78,7 @@
     },
     "static-store.js": {
       "bytes": 6342,
-      "sha256": "86003582cb82077b46f3c91649952d3e27b95d6be64114d6ed87c5ba89528a0e"
+      "sha256": "b3d749cd0ae4be9f290954af53db5de4900b7a2ba8a050fb60a40799ff2efacc"
     },
     "style.css": {
       "bytes": 24261,
@@ -138,7 +142,7 @@
     },
     "data/project.json": {
       "bytes": 6224,
-      "sha256": "de0f6db53df875899633dcb038126411249f4f3e1f0e3b7938802c22af59a81c"
+      "sha256": "d0fbe01e2213b9023fb870f67392dd738164dd2eb51ea4899d759e15ba28bf19"
     },
     "data/river-surfaces.json": {
       "bytes": 13461,
